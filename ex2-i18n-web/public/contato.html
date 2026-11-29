@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="" data-i18n-attr="content:meta.contato">
+<title data-i18n="titulo.contato"></title>
+<link rel="stylesheet" href="css/estilo.css">
+<noscript><style>body:not(.pronto){visibility:visible}</style></noscript>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-i18n="nav.pular"></a>
+<header class="topo">
+<div class="container">
+<a class="marca" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b7a75"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Balcão Digital</span></a>
+<nav class="menu" id="menu" aria-label="" data-i18n-attr="aria-label:nav.principal">
+<ul>
+<li><a href="index.html" data-i18n="nav.inicio"></a></li>
+<li><a href="servicos.html" data-i18n="nav.servicos"></a></li>
+<li><a href="contato.html" aria-current="page" data-i18n="nav.contato"></a></li>
+</ul>
+</nav>
+<div class="acoes-topo">
+<select class="idioma" id="idioma" aria-label="" data-i18n-attr="aria-label:idioma.rotulo"></select>
+<button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="" data-i18n-attr="aria-label:nav.abrir"><span></span><span></span><span></span></button>
+</div>
+</div>
+</header>
+<main id="conteudo">
+<section class="secao" aria-labelledby="t-cont">
+<div class="container contato">
+<div>
+<h1 id="t-cont" data-i18n="contato.titulo"></h1>
+<p data-i18n="contato.intro"></p>
+<form class="form" id="form-contato" novalidate>
+<div class="campo"><label for="nome" data-i18n="contato.campos.nome"></label><input id="nome" name="nome" type="text" required aria-describedby="erro-nome"><p class="erro" id="erro-nome" aria-live="polite"></p></div>
+<div class="campo"><label for="email" data-i18n="contato.campos.email"></label><input id="email" name="email" type="email" required aria-describedby="erro-email"><p class="erro" id="erro-email" aria-live="polite"></p></div>
+<div class="campo"><label for="assunto" data-i18n="contato.campos.assunto"></label><select id="assunto" name="assunto" required aria-describedby="erro-assunto"><option value="" data-i18n="contato.assuntos.selecione"></option><option value="orcamento" data-i18n="contato.assuntos.orcamento"></option><option value="suporte" data-i18n="contato.assuntos.suporte"></option><option value="parceria" data-i18n="contato.assuntos.parceria"></option></select><p class="erro" id="erro-assunto" aria-live="polite"></p></div>
+<div class="campo"><label for="mensagem" data-i18n="contato.campos.mensagem"></label><textarea id="mensagem" name="mensagem" required aria-describedby="erro-mensagem"></textarea><p class="erro" id="erro-mensagem" aria-live="polite"></p></div>
+<button class="botao" type="submit" data-i18n="contato.enviar"></button>
+<div id="status" class="aviso" role="status"></div>
+</form>
+</div>
+<aside class="cartao" aria-label="" data-i18n-attr="aria-label:contato.aside">
+<h2 data-i18n="contato.onde.titulo"></h2>
+<dl>
+<dt data-i18n="contato.onde.endereco"></dt><dd data-i18n="contato.onde.enderecoValor"></dd>
+<dt data-i18n="contato.onde.atendimento"></dt><dd data-i18n="contato.onde.atendimentoValor"></dd>
+<dt data-i18n="contato.onde.email"></dt><dd data-i18n="contato.onde.emailValor"></dd>
+</dl>
+</aside>
+</div>
+</section>
+</main>
+<footer class="rodape">
+<div class="container">
+<p data-i18n="rodape.texto"></p>
+</div>
+</footer>
+<script src="js/i18n.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/contato.js"></script>
+</body>
+</html>

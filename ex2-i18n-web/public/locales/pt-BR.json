@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "home": "Cadastros, pedidos e estoque para pequenos comércios.",
+    "servicos": "Lista de serviços da Balcão Digital.",
+    "contato": "Fale com a Balcão Digital."
+  },
+  "titulo": {
+    "home": "Balcão Digital | Início",
+    "servicos": "Serviços | Balcão Digital",
+    "contato": "Contato | Balcão Digital"
+  },
+  "nav": {
+    "principal": "Principal",
+    "inicio": "Início",
+    "servicos": "Serviços",
+    "contato": "Contato",
+    "abrir": "Abrir menu",
+    "fechar": "Fechar menu",
+    "pular": "Ir para o conteúdo"
+  },
+  "idioma": {
+    "rotulo": "Idioma"
+  },
+  "rodape": {
+    "texto": "© 2026 Balcão Digital. Projeto acadêmico da Fatec Americana, sem fins comerciais."
+  },
+  "home": {
+    "titulo": "Cadastros, pedidos e estoque no mesmo lugar",
+    "texto": "A Balcão Digital organiza a rotina de pequenos comércios: quem comprou, o que saiu do estoque e quanto ainda falta receber.",
+    "cta": "Fale com a gente",
+    "ver": "Ver serviços",
+    "ilustracao": "Ilustração de três cartões empilhados representando clientes, pedidos e estoque",
+    "organiza": {
+      "titulo": "O que a Balcão Digital organiza",
+      "cadastros": {
+        "titulo": "Cadastros",
+        "texto": "Clientes, fornecedores e produtos com validação de CPF, CNPJ e CEP, sem registros duplicados."
+      },
+      "pedidos": {
+        "titulo": "Pedidos e estoque",
+        "texto": "Cada venda baixa o estoque automaticamente e avisa quando um produto está acabando."
+      },
+      "financeiro": {
+        "titulo": "Financeiro",
+        "texto": "Contas a pagar e a receber com vencimento, para você saber o que entra e o que sai no mês."
+      }
+    },
+    "como": {
+      "titulo": "Como começamos",
+      "p1": {
+        "titulo": "Conversa inicial",
+        "texto": "Entendemos como o seu comércio funciona hoje."
+      },
+      "p2": {
+        "titulo": "Migração dos dados",
+        "texto": "Trazemos suas planilhas para o sistema."
+      },
+      "p3": {
+        "titulo": "Treinamento",
+        "texto": "Sua equipe aprende a usar na prática."
+      }
+    }
+  },
+  "servicos": {
+    "titulo": "Serviços",
+    "intro": "Valores de referência para pequenos comércios. Cada projeto recebe um orçamento próprio.",
+    "legenda": "Lista de serviços com categoria, prazo, valor e data da última atualização",
+    "nota": "Os preços são de demonstração. A moeda segue o idioma escolhido, com taxas fixas ilustrativas, e não representa cotação real.",
+    "col": {
+      "servico": "Serviço",
+      "categoria": "Categoria",
+      "prazo": "Prazo",
+      "valor": "Valor",
+      "atualizado": "Atualizado em"
+    },
+    "itens": {
+      "s1": {
+        "nome": "Implantação do sistema",
+        "categoria": "Implantação"
+      },
+      "s2": {
+        "nome": "Migração de planilhas",
+        "categoria": "Dados"
+      },
+      "s3": {
+        "nome": "Treinamento da equipe",
+        "categoria": "Treinamento"
+      },
+      "s4": {
+        "nome": "Módulo de estoque",
+        "categoria": "Módulos"
+      },
+      "s5": {
+        "nome": "Módulo financeiro",
+        "categoria": "Módulos"
+      },
+      "s6": {
+        "nome": "Integração com API",
+        "categoria": "Integração"
+      },
+      "s7": {
+        "nome": "Aplicativo móvel",
+        "categoria": "Mobile"
+      },
+      "s8": {
+        "nome": "Suporte mensal",
+        "categoria": "Suporte"
+      }
+    }
+  },
+  "unidades": {
+    "dias": {
+      "one": "dia",
+      "other": "dias"
+    }
+  },
+  "contato": {
+    "titulo": "Fale com a gente",
+    "intro": "Conte o que você precisa e respondemos em até dois dias úteis.",
+    "campos": {
+      "nome": "Nome",
+      "email": "E-mail",
+      "assunto": "Assunto",
+      "mensagem": "Mensagem"
+    },
+    "assuntos": {
+      "selecione": "Selecione",
+      "orcamento": "Pedir orçamento",
+      "suporte": "Suporte",
+      "parceria": "Parceria"
+    },
+    "enviar": "Enviar mensagem",
+    "status": {
+      "ok": "Mensagem validada com sucesso. Esta é uma página de demonstração e nada foi enviado.",
+      "erro": "Corrija os campos indicados e tente novamente."
+    },
+    "aside": "Dados de contato",
+    "onde": {
+      "titulo": "Onde estamos",
+      "endereco": "Endereço",
+      "enderecoValor": "Av. Exemplo, 100, Americana, SP",
+      "atendimento": "Atendimento",
+      "atendimentoValor": "Segunda a sexta, das 8h às 17h",
+      "email": "E-mail",
+      "emailValor": "contato@balcaodigital.example"
+    }
+  },
+  "validacao": {
+    "nome": "Informe seu nome com pelo menos 3 letras.",
+    "email": "Informe um e-mail válido, como nome@dominio.com.",
+    "assunto": "Escolha um assunto.",
+    "mensagem": "Escreva uma mensagem com pelo menos 10 caracteres."
+  },
+  "formato": {
+    "intl": "pt-BR",
+    "moeda": "BRL",
+    "cambio": 1
+  }
+}

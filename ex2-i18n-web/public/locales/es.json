@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "home": "Registros, pedidos e inventario para pequeños comercios.",
+    "servicos": "Lista de servicios de Balcão Digital.",
+    "contato": "Contacta con Balcão Digital."
+  },
+  "titulo": {
+    "home": "Balcão Digital | Inicio",
+    "servicos": "Servicios | Balcão Digital",
+    "contato": "Contacto | Balcão Digital"
+  },
+  "nav": {
+    "principal": "Principal",
+    "inicio": "Inicio",
+    "servicos": "Servicios",
+    "contato": "Contacto",
+    "abrir": "Abrir menú",
+    "fechar": "Cerrar menú",
+    "pular": "Ir al contenido"
+  },
+  "idioma": {
+    "rotulo": "Idioma"
+  },
+  "rodape": {
+    "texto": "© 2026 Balcão Digital. Proyecto académico de la Fatec Americana, sin fines comerciales."
+  },
+  "home": {
+    "titulo": "Registros, pedidos e inventario en un solo lugar",
+    "texto": "Balcão Digital organiza la rutina de los pequeños comercios: quién compró, qué salió del inventario y cuánto falta por cobrar.",
+    "cta": "Habla con nosotros",
+    "ver": "Ver servicios",
+    "ilustracao": "Ilustración de tres tarjetas apiladas que representan clientes, pedidos e inventario",
+    "organiza": {
+      "titulo": "Lo que Balcão Digital organiza",
+      "cadastros": {
+        "titulo": "Registros",
+        "texto": "Clientes, proveedores y productos con validación de CPF, CNPJ y código postal, sin registros duplicados."
+      },
+      "pedidos": {
+        "titulo": "Pedidos e inventario",
+        "texto": "Cada venta descuenta el inventario automáticamente y avisa cuando un producto se está agotando."
+      },
+      "financeiro": {
+        "titulo": "Finanzas",
+        "texto": "Cuentas por pagar y por cobrar con fecha de vencimiento, para saber qué entra y qué sale cada mes."
+      }
+    },
+    "como": {
+      "titulo": "Cómo empezamos",
+      "p1": {
+        "titulo": "Primera conversación",
+        "texto": "Entendemos cómo funciona hoy tu comercio."
+      },
+      "p2": {
+        "titulo": "Migración de datos",
+        "texto": "Traemos tus hojas de cálculo al sistema."
+      },
+      "p3": {
+        "titulo": "Capacitación",
+        "texto": "Tu equipo aprende en la práctica."
+      }
+    }
+  },
+  "servicos": {
+    "titulo": "Servicios",
+    "intro": "Precios de referencia para pequeños comercios. Cada proyecto recibe su propio presupuesto.",
+    "legenda": "Lista de servicios con categoría, plazo, precio y fecha de la última actualización",
+    "nota": "Los precios son de demostración. La moneda sigue el idioma elegido, con tasas fijas ilustrativas, y no representa una cotización real.",
+    "col": {
+      "servico": "Servicio",
+      "categoria": "Categoría",
+      "prazo": "Plazo",
+      "valor": "Precio",
+      "atualizado": "Actualizado el"
+    },
+    "itens": {
+      "s1": {
+        "nome": "Implantación del sistema",
+        "categoria": "Implantación"
+      },
+      "s2": {
+        "nome": "Migración de hojas de cálculo",
+        "categoria": "Datos"
+      },
+      "s3": {
+        "nome": "Capacitación del equipo",
+        "categoria": "Capacitación"
+      },
+      "s4": {
+        "nome": "Módulo de inventario",
+        "categoria": "Módulos"
+      },
+      "s5": {
+        "nome": "Módulo financiero",
+        "categoria": "Módulos"
+      },
+      "s6": {
+        "nome": "Integración con API",
+        "categoria": "Integración"
+      },
+      "s7": {
+        "nome": "Aplicación móvil",
+        "categoria": "Móvil"
+      },
+      "s8": {
+        "nome": "Soporte mensual",
+        "categoria": "Soporte"
+      }
+    }
+  },
+  "unidades": {
+    "dias": {
+      "one": "día",
+      "other": "días"
+    }
+  },
+  "contato": {
+    "titulo": "Habla con nosotros",
+    "intro": "Cuéntanos qué necesitas y responderemos en un máximo de dos días hábiles.",
+    "campos": {
+      "nome": "Nombre",
+      "email": "Correo electrónico",
+      "assunto": "Asunto",
+      "mensagem": "Mensaje"
+    },
+    "assuntos": {
+      "selecione": "Selecciona",
+      "orcamento": "Pedir presupuesto",
+      "suporte": "Soporte",
+      "parceria": "Alianza"
+    },
+    "enviar": "Enviar mensaje",
+    "status": {
+      "ok": "Mensaje validado con éxito. Esta es una página de demostración y no se envió nada.",
+      "erro": "Corrige los campos indicados e inténtalo de nuevo."
+    },
+    "aside": "Datos de contacto",
+    "onde": {
+      "titulo": "Dónde estamos",
+      "endereco": "Dirección",
+      "enderecoValor": "Av. Ejemplo, 100, Americana, SP, Brasil",
+      "atendimento": "Horario",
+      "atendimentoValor": "De lunes a viernes, de 8 a 17 h",
+      "email": "Correo electrónico",
+      "emailValor": "contato@balcaodigital.example"
+    }
+  },
+  "validacao": {
+    "nome": "Escribe tu nombre con al menos 3 letras.",
+    "email": "Escribe un correo válido, como nombre@dominio.com.",
+    "assunto": "Elige un asunto.",
+    "mensagem": "Escribe un mensaje de al menos 10 caracteres."
+  },
+  "formato": {
+    "intl": "es-ES",
+    "moeda": "EUR",
+    "cambio": 0.17
+  }
+}

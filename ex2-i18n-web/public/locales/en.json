@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "home": "Customer records, orders and inventory for small shops.",
+    "servicos": "Balcão Digital service list.",
+    "contato": "Get in touch with Balcão Digital."
+  },
+  "titulo": {
+    "home": "Balcão Digital | Home",
+    "servicos": "Services | Balcão Digital",
+    "contato": "Contact | Balcão Digital"
+  },
+  "nav": {
+    "principal": "Main",
+    "inicio": "Home",
+    "servicos": "Services",
+    "contato": "Contact",
+    "abrir": "Open menu",
+    "fechar": "Close menu",
+    "pular": "Skip to content"
+  },
+  "idioma": {
+    "rotulo": "Language"
+  },
+  "rodape": {
+    "texto": "© 2026 Balcão Digital. Academic project from Fatec Americana, not for profit."
+  },
+  "home": {
+    "titulo": "Records, orders and inventory in one place",
+    "texto": "Balcão Digital organizes the daily routine of small shops: who bought, what left the stock and how much is still to be received.",
+    "cta": "Get in touch",
+    "ver": "See services",
+    "ilustracao": "Illustration of three stacked cards representing customers, orders and inventory",
+    "organiza": {
+      "titulo": "What Balcão Digital organizes",
+      "cadastros": {
+        "titulo": "Records",
+        "texto": "Customers, suppliers and products with CPF, CNPJ and postal code validation, with no duplicate entries."
+      },
+      "pedidos": {
+        "titulo": "Orders and inventory",
+        "texto": "Every sale updates the stock automatically and warns you when a product is running out."
+      },
+      "financeiro": {
+        "titulo": "Finance",
+        "texto": "Accounts payable and receivable with due dates, so you know what comes in and goes out each month."
+      }
+    },
+    "como": {
+      "titulo": "How we start",
+      "p1": {
+        "titulo": "First conversation",
+        "texto": "We learn how your shop works today."
+      },
+      "p2": {
+        "titulo": "Data migration",
+        "texto": "We bring your spreadsheets into the system."
+      },
+      "p3": {
+        "titulo": "Training",
+        "texto": "Your team learns by doing."
+      }
+    }
+  },
+  "servicos": {
+    "titulo": "Services",
+    "intro": "Reference prices for small shops. Every project receives its own quote.",
+    "legenda": "List of services with category, lead time, price and last update date",
+    "nota": "Prices are for demonstration. The currency follows the selected language, using fixed illustrative rates, and is not a real exchange quote.",
+    "col": {
+      "servico": "Service",
+      "categoria": "Category",
+      "prazo": "Lead time",
+      "valor": "Price",
+      "atualizado": "Updated on"
+    },
+    "itens": {
+      "s1": {
+        "nome": "System deployment",
+        "categoria": "Deployment"
+      },
+      "s2": {
+        "nome": "Spreadsheet migration",
+        "categoria": "Data"
+      },
+      "s3": {
+        "nome": "Team training",
+        "categoria": "Training"
+      },
+      "s4": {
+        "nome": "Inventory module",
+        "categoria": "Modules"
+      },
+      "s5": {
+        "nome": "Finance module",
+        "categoria": "Modules"
+      },
+      "s6": {
+        "nome": "API integration",
+        "categoria": "Integration"
+      },
+      "s7": {
+        "nome": "Mobile app",
+        "categoria": "Mobile"
+      },
+      "s8": {
+        "nome": "Monthly support",
+        "categoria": "Support"
+      }
+    }
+  },
+  "unidades": {
+    "dias": {
+      "one": "day",
+      "other": "days"
+    }
+  },
+  "contato": {
+    "titulo": "Get in touch",
+    "intro": "Tell us what you need and we will reply within two business days.",
+    "campos": {
+      "nome": "Name",
+      "email": "Email",
+      "assunto": "Subject",
+      "mensagem": "Message"
+    },
+    "assuntos": {
+      "selecione": "Select",
+      "orcamento": "Request a quote",
+      "suporte": "Support",
+      "parceria": "Partnership"
+    },
+    "enviar": "Send message",
+    "status": {
+      "ok": "Message validated successfully. This is a demonstration page and nothing was sent.",
+      "erro": "Fix the highlighted fields and try again."
+    },
+    "aside": "Contact details",
+    "onde": {
+      "titulo": "Where we are",
+      "endereco": "Address",
+      "enderecoValor": "100 Example Ave, Americana, SP, Brazil",
+      "atendimento": "Opening hours",
+      "atendimentoValor": "Monday to Friday, 8 am to 5 pm",
+      "email": "Email",
+      "emailValor": "contato@balcaodigital.example"
+    }
+  },
+  "validacao": {
+    "nome": "Enter your name with at least 3 letters.",
+    "email": "Enter a valid email, such as name@domain.com.",
+    "assunto": "Choose a subject.",
+    "mensagem": "Write a message with at least 10 characters."
+  },
+  "formato": {
+    "intl": "en-US",
+    "moeda": "USD",
+    "cambio": 0.18
+  }
+}
