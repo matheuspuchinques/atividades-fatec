@@ -1,0 +1,414 @@
+openapi: 3.0.3
+info:
+  title: API de Clientes (EX4)
+  version: 1.0.0
+  description: |
+    API REST de clientes da Fatec Americana. Todas as rotas de `/clientes` exigem um token JWT
+    obtido em `POST /auth/login` e enviado no cabeçalho `Authorization: Bearer <token>`.
+    Os erros seguem sempre o formato `{ "erro": { "codigo", "mensagem", "detalhes" } }`.
+servers:
+  - url: http://localhost:3000
+tags:
+  - name: Autenticação
+  - name: Clientes
+paths:
+  /saude:
+    get:
+      summary: Verifica se a API está no ar
+      responses:
+        '200':
+          description: API disponível
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /auth/login:
+    post:
+      tags: [Autenticação]
+      summary: Gera um token JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      responses:
+        '200':
+          description: Login realizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResposta'
+        '400':
+          $ref: '#/components/responses/Validacao'
+        '401':
+          description: E-mail ou senha incorretos (CREDENCIAIS_INVALIDAS)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+        '429':
+          description: Muitas tentativas de login (TENTATIVAS_EXCESSIVAS)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+  /clientes:
+    get:
+      tags: [Clientes]
+      summary: Lista clientes com busca e paginação
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: busca
+          in: query
+          description: Procura por nome, e-mail ou CPF/CNPJ
+          schema:
+            type: string
+        - name: pagina
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limite
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        '200':
+          description: Página de clientes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dados:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Cliente'
+                  paginacao:
+                    $ref: '#/components/schemas/Paginacao'
+        '400':
+          description: Parâmetro de paginação inválido (PARAMETRO_INVALIDO)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+    post:
+      tags: [Clientes]
+      summary: Cadastra um cliente
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteEntrada'
+      responses:
+        '201':
+          description: Cliente criado. O cabeçalho Location traz o endereço do novo recurso.
+          headers:
+            Location:
+              schema:
+                type: string
+                example: /clientes/29
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+        '400':
+          $ref: '#/components/responses/Validacao'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '409':
+          $ref: '#/components/responses/Conflito'
+  /clientes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [Clientes]
+      summary: Busca um cliente pelo identificador
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+        '400':
+          description: Identificador inválido (ID_INVALIDO)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+    put:
+      tags: [Clientes]
+      summary: Substitui todos os dados de um cliente
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteEntrada'
+      responses:
+        '200':
+          description: Cliente atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+        '400':
+          $ref: '#/components/responses/Validacao'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflito'
+    patch:
+      tags: [Clientes]
+      summary: Altera apenas os campos enviados
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Qualquer subconjunto dos campos de ClienteEntrada
+              example:
+                categoria: vip
+                limite_credito: 2500
+      responses:
+        '200':
+          description: Cliente atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+        '400':
+          $ref: '#/components/responses/Validacao'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflito'
+    delete:
+      tags: [Clientes]
+      summary: Exclui um cliente
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Cliente excluído, sem corpo de resposta
+        '400':
+          description: Identificador inválido (ID_INVALIDO)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    Validacao:
+      description: Dados inválidos (VALIDACAO, CORPO_INVALIDO ou JSON_INVALIDO)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+          example:
+            erro:
+              codigo: VALIDACAO
+              mensagem: Os dados enviados são inválidos.
+              detalhes:
+                documento: Informe um CPF ou CNPJ válido.
+                cep: Informe um CEP com 8 dígitos.
+    NaoAutorizado:
+      description: Token ausente, inválido ou expirado (NAO_AUTORIZADO, TOKEN_INVALIDO ou TOKEN_EXPIRADO)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+    NaoEncontrado:
+      description: Cliente inexistente (NAO_ENCONTRADO)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+    Conflito:
+      description: Documento ou e-mail já cadastrado (CONFLITO)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+  schemas:
+    Login:
+      type: object
+      required: [email, senha]
+      properties:
+        email:
+          type: string
+          example: admin@fatec.local
+        senha:
+          type: string
+          example: admin123
+    LoginResposta:
+      type: object
+      properties:
+        token:
+          type: string
+        tipo:
+          type: string
+          example: Bearer
+        expiraEm:
+          type: integer
+          description: Validade do token em segundos
+          example: 3600
+        usuario:
+          type: object
+          properties:
+            id:
+              type: integer
+            nome:
+              type: string
+            email:
+              type: string
+    ClienteEntrada:
+      type: object
+      required: [nome, email, documento, cep, data_nascimento, categoria, limite_credito]
+      properties:
+        nome:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Maria da Silva
+        email:
+          type: string
+          example: maria@exemplo.com
+        documento:
+          type: string
+          description: CPF ou CNPJ válido, com ou sem pontuação
+          example: 529.982.247-25
+        telefone:
+          type: string
+          description: Opcional. DDD mais 8 ou 9 dígitos
+          example: (19) 98765-4321
+        cep:
+          type: string
+          example: 13465-000
+        cidade:
+          type: string
+          example: Americana
+        uf:
+          type: string
+          example: SP
+        data_nascimento:
+          type: string
+          format: date
+          example: '1990-05-17'
+        categoria:
+          type: string
+          enum: [regular, premium, vip]
+        limite_credito:
+          type: number
+          minimum: 0
+          maximum: 9999999.99
+          example: 1500.5
+    Cliente:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 29
+        nome:
+          type: string
+        email:
+          type: string
+        documento:
+          type: string
+          description: Somente dígitos
+          example: '52998224725'
+        telefone:
+          type: string
+          nullable: true
+        cep:
+          type: string
+          example: '13465000'
+        cidade:
+          type: string
+          nullable: true
+        uf:
+          type: string
+          nullable: true
+        data_nascimento:
+          type: string
+          format: date
+        categoria:
+          type: string
+          enum: [regular, premium, vip]
+        limite_credito:
+          type: number
+        criado_em:
+          type: string
+        atualizado_em:
+          type: string
+    Paginacao:
+      type: object
+      properties:
+        pagina:
+          type: integer
+        limite:
+          type: integer
+        total:
+          type: integer
+        totalPaginas:
+          type: integer
+    Erro:
+      type: object
+      properties:
+        erro:
+          type: object
+          properties:
+            codigo:
+              type: string
+              example: NAO_ENCONTRADO
+            mensagem:
+              type: string
+            detalhes:
+              type: object
+              additionalProperties:
+                type: string
