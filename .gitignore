@@ -1,0 +1,6 @@
+node_modules/
+*.db
+*.db-journal
+.expo/
+dist/
+.DS_Store
