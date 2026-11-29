@@ -1,0 +1,19 @@
+{
+  "name": "ex3-cadastro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EX3 - Módulo de cadastro de clientes (CRUD) em camadas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

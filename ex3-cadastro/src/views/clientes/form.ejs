@@ -1,0 +1,33 @@
+<%- include('../partials/topo', { ativo: cliente ? '' : 'novo' }) %>
+<div class="cabecalho-pagina">
+<h1><%= titulo %></h1>
+<a class="botao secundario" href="/clientes">Voltar</a>
+</div>
+<% if (Object.keys(erros).length) { %>
+<div class="aviso erro-geral" role="alert">Corrija os campos destacados e tente novamente.</div>
+<% } %>
+<form class="form-cartao" id="form-cliente" method="post" action="<%= acao %>" novalidate>
+<div class="form-grade">
+<% campos.forEach(c => { %>
+<% const msg = erros[c.nome]; const valor = valores[c.nome] == null ? '' : valores[c.nome]; %>
+<div class="campo">
+<label for="<%= c.nome %>"><%= c.rotulo %><% if (c.obrigatorio) { %> <span class="obrigatorio" aria-hidden="true">*</span><% } %></label>
+<% if (c.tipo === 'select') { %>
+<select id="<%= c.nome %>" name="<%= c.nome %>" data-campo<%- c.obrigatorio ? ' required' : '' %><%- msg ? ' aria-invalid="true"' : '' %> aria-describedby="erro-<%= c.nome %>">
+<% if (c.vazio) { %><option value=""><%= c.vazio %></option><% } %>
+<% c.opcoes.forEach(o => { %><option value="<%= o.valor %>"<%- String(valor) === o.valor ? ' selected' : '' %>><%= o.rotulo %></option><% }) %>
+</select>
+<% } else { %>
+<input id="<%= c.nome %>" name="<%= c.nome %>" type="<%= c.tipo %>" value="<%= valor %>" data-campo<%- c.mascara ? ' data-mascara="' + c.mascara + '"' : '' %><%- c.obrigatorio ? ' required' : '' %><%- msg ? ' aria-invalid="true"' : '' %><%- c.comMaximo ? ' max="' + hoje + '"' : '' %> aria-describedby="erro-<%= c.nome %>"<% Object.entries(c.atributos || {}).forEach(([k, v]) => { %> <%= k %>="<%= v %>"<% }) %>>
+<% } %>
+<% if (c.dica) { %><p class="dica"><%= c.dica %></p><% } %>
+<p class="erro" id="erro-<%= c.nome %>" aria-live="polite"><%= msg || '' %></p>
+</div>
+<% }) %>
+</div>
+<div class="acoes-form">
+<button class="botao" type="submit">Salvar</button>
+<a class="botao secundario" href="/clientes">Cancelar</a>
+</div>
+</form>
+<%- include('../partials/rodape') %>

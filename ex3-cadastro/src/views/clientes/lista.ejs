@@ -1,0 +1,56 @@
+<%- include('../partials/topo', { ativo: 'lista' }) %>
+<div class="cabecalho-pagina">
+<h1>Clientes</h1>
+<a class="botao" href="/clientes/novo">Novo cliente</a>
+</div>
+<form class="busca" method="get" action="/clientes" role="search">
+<label class="visually-hidden" for="busca">Pesquisar por nome, e-mail ou documento</label>
+<input id="busca" name="busca" type="search" value="<%= busca %>" placeholder="Pesquisar por nome, e-mail ou documento" maxlength="100">
+<button class="botao" type="submit">Pesquisar</button>
+<% if (busca) { %><a class="botao secundario" href="/clientes">Limpar</a><% } %>
+</form>
+<p class="resumo" aria-live="polite"><%= total %> <%= total === 1 ? 'cliente encontrado' : 'clientes encontrados' %><%= busca ? ' para “' + busca + '”' : '' %></p>
+<% if (itens.length === 0) { %>
+<div class="vazio">
+<p>Nenhum cliente encontrado.</p>
+<a class="botao" href="/clientes/novo">Cadastrar o primeiro cliente</a>
+</div>
+<% } else { %>
+<table>
+<caption class="visually-hidden">Lista de clientes cadastrados</caption>
+<thead>
+<tr><th scope="col">Nome</th><th scope="col">Documento</th><th scope="col">Cidade</th><th scope="col">Categoria</th><th class="num" scope="col">Limite</th><th class="num" scope="col">Ações</th></tr>
+</thead>
+<tbody>
+<% itens.forEach(c => { %>
+<tr>
+<td data-rotulo="Nome"><%= c.nome %></td>
+<td data-rotulo="Documento"><%= formatarDocumento(c.documento) %></td>
+<td data-rotulo="Cidade"><%= c.cidade ? c.cidade + (c.uf ? ' / ' + c.uf : '') : '-' %></td>
+<td data-rotulo="Categoria"><span class="selo <%= c.categoria %>"><%= rotulosCategoria[c.categoria] %></span></td>
+<td class="num" data-rotulo="Limite"><%= moeda(c.limite_credito) %></td>
+<td class="num" data-rotulo="Ações">
+<div class="acoes-celula">
+<a class="botao secundario pequeno" href="/clientes/<%= c.id %>/editar" aria-label="Editar <%= c.nome %>">Editar</a>
+<form method="post" action="/clientes/<%= c.id %>/excluir" data-confirmar="Excluir o cliente <%= c.nome %>? Esta ação não pode ser desfeita.">
+<button class="botao perigo pequeno" type="submit" aria-label="Excluir <%= c.nome %>">Excluir</button>
+</form>
+</div>
+</td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% if (totalPaginas > 1) { %>
+<nav aria-label="Paginação">
+<ul class="paginacao">
+<% if (pagina > 1) { %><li><a href="<%= link(pagina - 1) %>" rel="prev">Anterior</a></li><% } else { %><li><span class="desativado">Anterior</span></li><% } %>
+<% paginas.forEach(p => { %>
+<li><a href="<%= link(p) %>"<%- p === pagina ? ' aria-current="page"' : '' %> aria-label="Página <%= p %>"><%= p %></a></li>
+<% }) %>
+<% if (pagina < totalPaginas) { %><li><a href="<%= link(pagina + 1) %>" rel="next">Próxima</a></li><% } else { %><li><span class="desativado">Próxima</span></li><% } %>
+</ul>
+</nav>
+<% } %>
+<% } %>
+<%- include('../partials/rodape') %>
