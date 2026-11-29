@@ -1,0 +1,41 @@
+{
+  "app": {
+    "nome": "Fatec Clients"
+  },
+  "home": {
+    "titulo": "Home",
+    "boasVindas": "Hello! This app demonstrates mobile app internationalization.",
+    "idiomaEmUso": "Language in use: {{idioma}}",
+    "idiomaAparelho": "Device language: {{idioma}}",
+    "formatosTitulo": "Regional formats",
+    "hoje": "Today",
+    "dataExemplo": "Sample date",
+    "numero": "Number",
+    "moeda": "Currency",
+    "itensTitulo": "Items in cart",
+    "itens_one": "{{count}} item",
+    "itens_other": "{{count}} items",
+    "adicionar": "Add",
+    "remover": "Remove",
+    "mostrarAlerta": "Show alert",
+    "alertaTitulo": "Attention",
+    "alertaMensagem": "This is a translated alert.",
+    "alertaOk": "Got it",
+    "mudarIdioma": "Change language"
+  },
+  "form": {
+    "titulo": "Email validation",
+    "rotulo": "Email",
+    "placeholder": "name@domain.com",
+    "enviar": "Validate email",
+    "sucesso": "Valid email.",
+    "erroVazio": "Enter your email.",
+    "erroInvalido": "Enter a valid email, such as name@domain.com."
+  },
+  "config": {
+    "titulo": "Language",
+    "descricao": "Choose the app language.",
+    "automatico": "Automatic (device language)",
+    "alterado": "Language changed."
+  }
+}

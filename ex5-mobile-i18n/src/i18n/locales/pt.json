@@ -1,0 +1,41 @@
+{
+  "app": {
+    "nome": "Clientes Fatec"
+  },
+  "home": {
+    "titulo": "Início",
+    "boasVindas": "Olá! Este aplicativo demonstra a internacionalização do app.",
+    "idiomaEmUso": "Idioma em uso: {{idioma}}",
+    "idiomaAparelho": "Idioma do aparelho: {{idioma}}",
+    "formatosTitulo": "Formatos regionais",
+    "hoje": "Hoje",
+    "dataExemplo": "Data de exemplo",
+    "numero": "Número",
+    "moeda": "Moeda",
+    "itensTitulo": "Itens no carrinho",
+    "itens_one": "{{count}} item",
+    "itens_other": "{{count}} itens",
+    "adicionar": "Adicionar",
+    "remover": "Remover",
+    "mostrarAlerta": "Mostrar alerta",
+    "alertaTitulo": "Atenção",
+    "alertaMensagem": "Este é um alerta traduzido.",
+    "alertaOk": "Entendi",
+    "mudarIdioma": "Mudar idioma"
+  },
+  "form": {
+    "titulo": "Validação de e-mail",
+    "rotulo": "E-mail",
+    "placeholder": "nome@dominio.com",
+    "enviar": "Validar e-mail",
+    "sucesso": "E-mail válido.",
+    "erroVazio": "Informe seu e-mail.",
+    "erroInvalido": "Informe um e-mail válido, como nome@dominio.com."
+  },
+  "config": {
+    "titulo": "Idioma",
+    "descricao": "Escolha o idioma do aplicativo.",
+    "automatico": "Automático (idioma do aparelho)",
+    "alterado": "Idioma alterado."
+  }
+}

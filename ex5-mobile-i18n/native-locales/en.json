@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Fatec Clients",
+    "CFBundleName": "Fatec Clients"
+  },
+  "android": {
+    "app_name": "Fatec Clients"
+  }
+}

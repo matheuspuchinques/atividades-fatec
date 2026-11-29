@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Clientes Fatec",
+    "slug": "clientes-fatec",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "locales": {
+      "pt": "./native-locales/pt.json",
+      "en": "./native-locales/en.json",
+      "es": "./native-locales/es.json"
+    },
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": ["pt-BR", "en", "es"],
+            "android": ["pt-BR", "en", "es"]
+          }
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.edu.fatec.clientes",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": {
+      "package": "br.edu.fatec.clientes"
+    }
+  }
+}
