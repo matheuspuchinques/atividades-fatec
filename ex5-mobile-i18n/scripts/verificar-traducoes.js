@@ -22,11 +22,11 @@ function arquivos(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? arquivos(path.join(dir, e.name)) : e.name.endsWith('.js') ? [path.join(dir, e.name)] : []));
 }
 
-const plural = k => base.has(k) || base.has(k + '_one') || base.has(k + '_other');
+const existe = k => (k.endsWith('.') ? [...base].some(b => b.startsWith(k)) : base.has(k) || base.has(k + '_one') || base.has(k + '_other'));
 for (const arquivo of [...arquivos(path.join(__dirname, '..', 'src')), path.join(__dirname, '..', 'App.js')]) {
   const codigo = fs.readFileSync(arquivo, 'utf8');
   for (const m of codigo.matchAll(/\bt\(\s*'([^']+)'/g)) {
-    if (!plural(m[1])) { console.error(`${path.relative(process.cwd(), arquivo)}: chave inexistente ${m[1]}`); erros++; }
+    if (!existe(m[1])) { console.error(`${path.relative(process.cwd(), arquivo)}: chave inexistente ${m[1]}`); erros++; }
   }
 }
 
