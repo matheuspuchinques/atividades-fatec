@@ -1,0 +1,115 @@
+{
+  "app": {
+    "nome": "Clientes Fatec"
+  },
+  "comum": {
+    "carregando": "Carregando...",
+    "tentarNovamente": "Tentar novamente",
+    "cancelar": "Cancelar",
+    "excluir": "Excluir",
+    "editar": "Editar",
+    "sair": "Sair",
+    "idioma": "Idioma",
+    "opcional": "Opcional"
+  },
+  "login": {
+    "titulo": "Entrar",
+    "subtitulo": "Acesse a lista de clientes da Fatec.",
+    "email": "E-mail",
+    "senha": "Senha",
+    "entrar": "Entrar",
+    "entrando": "Entrando...",
+    "erroEmail": "Informe o e-mail.",
+    "erroSenha": "Informe a senha.",
+    "credenciais": "E-mail ou senha incorretos."
+  },
+  "lista": {
+    "titulo": "Clientes",
+    "buscarPlaceholder": "Nome, e-mail ou documento",
+    "buscar": "Buscar",
+    "limpar": "Limpar busca",
+    "novo": "Novo cliente",
+    "resumo_one": "{{count}} cliente",
+    "resumo_other": "{{count}} clientes",
+    "vazio": "Nenhum cliente cadastrado ainda.",
+    "vazioBusca": "Nenhum cliente encontrado para \"{{termo}}\".",
+    "offline": "Sem conexão com a internet.",
+    "dadosSalvos": "Mostrando dados salvos em {{data}}.",
+    "carregandoMais": "Carregando mais clientes...",
+    "erroMais": "Não foi possível carregar mais clientes."
+  },
+  "detalhe": {
+    "titulo": "Detalhes",
+    "nome": "Nome",
+    "email": "E-mail",
+    "documento": "Documento",
+    "telefone": "Telefone",
+    "cep": "CEP",
+    "cidade": "Cidade",
+    "nascimento": "Nascimento ou fundação",
+    "categoria": "Categoria",
+    "limite": "Limite de crédito",
+    "cadastro": "Cadastrado em",
+    "confirmarTitulo": "Excluir cliente",
+    "confirmarTexto": "Excluir {{nome}}? Esta ação não pode ser desfeita.",
+    "excluido": "Cliente excluído."
+  },
+  "form": {
+    "tituloNovo": "Novo cliente",
+    "tituloEditar": "Editar cliente",
+    "nome": "Nome completo",
+    "email": "E-mail",
+    "documento": "CPF ou CNPJ",
+    "telefone": "Telefone (com DDD)",
+    "cep": "CEP",
+    "cidade": "Cidade",
+    "uf": "UF",
+    "nascimento": "Nascimento ou fundação",
+    "nascimentoPlaceholder": "DD/MM/AAAA",
+    "categoria": "Categoria",
+    "limite": "Limite de crédito (R$)",
+    "salvar": "Salvar",
+    "salvando": "Salvando...",
+    "corrija": "Corrija os campos destacados.",
+    "criado": "Cliente cadastrado.",
+    "atualizado": "Cliente atualizado."
+  },
+  "categorias": {
+    "regular": "Regular",
+    "premium": "Premium",
+    "vip": "VIP"
+  },
+  "validacao": {
+    "obrigatorio": "Preencha este campo.",
+    "tamanho_min": "O texto é curto demais.",
+    "tamanho_max": "O texto é longo demais.",
+    "email_invalido": "Informe um e-mail válido.",
+    "documento_invalido": "Informe um CPF ou CNPJ válido.",
+    "telefone_invalido": "Informe o telefone com DDD.",
+    "cep_invalido": "Informe um CEP com 8 dígitos.",
+    "uf_invalida": "Informe uma sigla de estado válida, como SP.",
+    "data_invalida": "Informe uma data válida.",
+    "data_futura": "A data não pode ser futura.",
+    "categoria_invalida": "Escolha uma categoria.",
+    "numero_invalido": "Informe um número válido.",
+    "numero_negativo": "O valor não pode ser negativo.",
+    "numero_alto": "O valor é alto demais.",
+    "duplicado": "Já existe um cliente com este valor."
+  },
+  "api": {
+    "semInternet": "Sem conexão com a internet. Verifique sua rede e tente novamente.",
+    "semConexao": "Não foi possível conectar ao servidor. Verifique se a API está no ar.",
+    "timeout": "O servidor demorou demais para responder.",
+    "sessaoExpirada": "Sua sessão expirou. Entre novamente.",
+    "naoEncontrado": "Este cliente não existe mais.",
+    "erroServidor": "O servidor encontrou um erro. Tente novamente em instantes.",
+    "tentativas": "Muitas tentativas. Aguarde um minuto.",
+    "erroGenerico": "Algo deu errado. Tente novamente."
+  },
+  "config": {
+    "titulo": "Idioma",
+    "descricao": "Escolha o idioma do aplicativo.",
+    "automatico": "Automático (idioma do aparelho)",
+    "alterado": "Idioma alterado."
+  }
+}

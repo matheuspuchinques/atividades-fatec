@@ -1,0 +1,115 @@
+{
+  "app": {
+    "nome": "Clientes Fatec"
+  },
+  "comum": {
+    "carregando": "Cargando...",
+    "tentarNovamente": "Reintentar",
+    "cancelar": "Cancelar",
+    "excluir": "Eliminar",
+    "editar": "Editar",
+    "sair": "Salir",
+    "idioma": "Idioma",
+    "opcional": "Opcional"
+  },
+  "login": {
+    "titulo": "Iniciar sesión",
+    "subtitulo": "Accede a la lista de clientes de Fatec.",
+    "email": "Correo electrónico",
+    "senha": "Contraseña",
+    "entrar": "Entrar",
+    "entrando": "Entrando...",
+    "erroEmail": "Escribe tu correo.",
+    "erroSenha": "Escribe tu contraseña.",
+    "credenciais": "Correo o contraseña incorrectos."
+  },
+  "lista": {
+    "titulo": "Clientes",
+    "buscarPlaceholder": "Nombre, correo o documento",
+    "buscar": "Buscar",
+    "limpar": "Borrar búsqueda",
+    "novo": "Nuevo cliente",
+    "resumo_one": "{{count}} cliente",
+    "resumo_other": "{{count}} clientes",
+    "vazio": "Aún no hay clientes registrados.",
+    "vazioBusca": "No se encontraron clientes para \"{{termo}}\".",
+    "offline": "Sin conexión a internet.",
+    "dadosSalvos": "Mostrando datos guardados el {{data}}.",
+    "carregandoMais": "Cargando más clientes...",
+    "erroMais": "No se pudieron cargar más clientes."
+  },
+  "detalhe": {
+    "titulo": "Detalles",
+    "nome": "Nombre",
+    "email": "Correo electrónico",
+    "documento": "Documento",
+    "telefone": "Teléfono",
+    "cep": "Código postal",
+    "cidade": "Ciudad",
+    "nascimento": "Nacimiento o fundación",
+    "categoria": "Categoría",
+    "limite": "Límite de crédito",
+    "cadastro": "Registrado el",
+    "confirmarTitulo": "Eliminar cliente",
+    "confirmarTexto": "¿Eliminar a {{nome}}? Esta acción no se puede deshacer.",
+    "excluido": "Cliente eliminado."
+  },
+  "form": {
+    "tituloNovo": "Nuevo cliente",
+    "tituloEditar": "Editar cliente",
+    "nome": "Nombre completo",
+    "email": "Correo electrónico",
+    "documento": "CPF o CNPJ",
+    "telefone": "Teléfono (con código de área)",
+    "cep": "Código postal (CEP)",
+    "cidade": "Ciudad",
+    "uf": "Estado",
+    "nascimento": "Nacimiento o fundación",
+    "nascimentoPlaceholder": "DD/MM/AAAA",
+    "categoria": "Categoría",
+    "limite": "Límite de crédito (BRL)",
+    "salvar": "Guardar",
+    "salvando": "Guardando...",
+    "corrija": "Corrige los campos resaltados.",
+    "criado": "Cliente creado.",
+    "atualizado": "Cliente actualizado."
+  },
+  "categorias": {
+    "regular": "Regular",
+    "premium": "Premium",
+    "vip": "VIP"
+  },
+  "validacao": {
+    "obrigatorio": "Completa este campo.",
+    "tamanho_min": "El texto es demasiado corto.",
+    "tamanho_max": "El texto es demasiado largo.",
+    "email_invalido": "Escribe un correo válido.",
+    "documento_invalido": "Escribe un CPF o CNPJ válido.",
+    "telefone_invalido": "Escribe el teléfono con código de área.",
+    "cep_invalido": "Escribe un código postal de 8 dígitos.",
+    "uf_invalida": "Escribe una sigla de estado válida, como SP.",
+    "data_invalida": "Escribe una fecha válida.",
+    "data_futura": "La fecha no puede ser futura.",
+    "categoria_invalida": "Elige una categoría.",
+    "numero_invalido": "Escribe un número válido.",
+    "numero_negativo": "El valor no puede ser negativo.",
+    "numero_alto": "El valor es demasiado alto.",
+    "duplicado": "Ya existe un cliente con este valor."
+  },
+  "api": {
+    "semInternet": "Sin conexión a internet. Revisa tu red e inténtalo de nuevo.",
+    "semConexao": "No se pudo conectar al servidor. Verifica que la API esté en funcionamiento.",
+    "timeout": "El servidor tardó demasiado en responder.",
+    "sessaoExpirada": "Tu sesión expiró. Inicia sesión de nuevo.",
+    "naoEncontrado": "Este cliente ya no existe.",
+    "erroServidor": "El servidor encontró un error. Inténtalo de nuevo en unos instantes.",
+    "tentativas": "Demasiados intentos. Espera un minuto.",
+    "erroGenerico": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "config": {
+    "titulo": "Idioma",
+    "descricao": "Elige el idioma de la aplicación.",
+    "automatico": "Automático (idioma del dispositivo)",
+    "alterado": "Idioma cambiado."
+  }
+}

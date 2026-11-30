@@ -1,0 +1,115 @@
+{
+  "app": {
+    "nome": "Fatec Clients"
+  },
+  "comum": {
+    "carregando": "Loading...",
+    "tentarNovamente": "Try again",
+    "cancelar": "Cancel",
+    "excluir": "Delete",
+    "editar": "Edit",
+    "sair": "Sign out",
+    "idioma": "Language",
+    "opcional": "Optional"
+  },
+  "login": {
+    "titulo": "Sign in",
+    "subtitulo": "Access the Fatec customer list.",
+    "email": "Email",
+    "senha": "Password",
+    "entrar": "Sign in",
+    "entrando": "Signing in...",
+    "erroEmail": "Enter your email.",
+    "erroSenha": "Enter your password.",
+    "credenciais": "Incorrect email or password."
+  },
+  "lista": {
+    "titulo": "Customers",
+    "buscarPlaceholder": "Name, email or document",
+    "buscar": "Search",
+    "limpar": "Clear search",
+    "novo": "New customer",
+    "resumo_one": "{{count}} customer",
+    "resumo_other": "{{count}} customers",
+    "vazio": "No customers yet.",
+    "vazioBusca": "No customers found for \"{{termo}}\".",
+    "offline": "No internet connection.",
+    "dadosSalvos": "Showing data saved on {{data}}.",
+    "carregandoMais": "Loading more customers...",
+    "erroMais": "Could not load more customers."
+  },
+  "detalhe": {
+    "titulo": "Details",
+    "nome": "Name",
+    "email": "Email",
+    "documento": "Document",
+    "telefone": "Phone",
+    "cep": "Postal code",
+    "cidade": "City",
+    "nascimento": "Birth or founding date",
+    "categoria": "Category",
+    "limite": "Credit limit",
+    "cadastro": "Registered on",
+    "confirmarTitulo": "Delete customer",
+    "confirmarTexto": "Delete {{nome}}? This action cannot be undone.",
+    "excluido": "Customer deleted."
+  },
+  "form": {
+    "tituloNovo": "New customer",
+    "tituloEditar": "Edit customer",
+    "nome": "Full name",
+    "email": "Email",
+    "documento": "CPF or CNPJ",
+    "telefone": "Phone (with area code)",
+    "cep": "Postal code (CEP)",
+    "cidade": "City",
+    "uf": "State",
+    "nascimento": "Birth or founding date",
+    "nascimentoPlaceholder": "MM/DD/YYYY",
+    "categoria": "Category",
+    "limite": "Credit limit (BRL)",
+    "salvar": "Save",
+    "salvando": "Saving...",
+    "corrija": "Fix the highlighted fields.",
+    "criado": "Customer created.",
+    "atualizado": "Customer updated."
+  },
+  "categorias": {
+    "regular": "Regular",
+    "premium": "Premium",
+    "vip": "VIP"
+  },
+  "validacao": {
+    "obrigatorio": "Fill in this field.",
+    "tamanho_min": "The text is too short.",
+    "tamanho_max": "The text is too long.",
+    "email_invalido": "Enter a valid email.",
+    "documento_invalido": "Enter a valid CPF or CNPJ.",
+    "telefone_invalido": "Enter the phone with area code.",
+    "cep_invalido": "Enter a postal code with 8 digits.",
+    "uf_invalida": "Enter a valid state code, such as SP.",
+    "data_invalida": "Enter a valid date.",
+    "data_futura": "The date cannot be in the future.",
+    "categoria_invalida": "Choose a category.",
+    "numero_invalido": "Enter a valid number.",
+    "numero_negativo": "The value cannot be negative.",
+    "numero_alto": "The value is too high.",
+    "duplicado": "A customer with this value already exists."
+  },
+  "api": {
+    "semInternet": "No internet connection. Check your network and try again.",
+    "semConexao": "Could not reach the server. Check that the API is running.",
+    "timeout": "The server took too long to respond.",
+    "sessaoExpirada": "Your session expired. Sign in again.",
+    "naoEncontrado": "This customer no longer exists.",
+    "erroServidor": "The server hit an error. Try again shortly.",
+    "tentativas": "Too many attempts. Wait a minute.",
+    "erroGenerico": "Something went wrong. Try again."
+  },
+  "config": {
+    "titulo": "Language",
+    "descricao": "Choose the app language.",
+    "automatico": "Automatic (device language)",
+    "alterado": "Language changed."
+  }
+}

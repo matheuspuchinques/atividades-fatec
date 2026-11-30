@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Clientes Fatec",
+    "slug": "clientes-fatec-api",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "locales": {
+      "pt": "./native-locales/pt.json",
+      "en": "./native-locales/en.json",
+      "es": "./native-locales/es.json"
+    },
+    "extra": {
+      "apiUrl": ""
+    },
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": ["pt-BR", "en", "es"],
+            "android": ["pt-BR", "en", "es"]
+          }
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.edu.fatec.clientes.api",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "br.edu.fatec.clientes.api"
+    }
+  }
+}
