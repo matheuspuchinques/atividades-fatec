@@ -1,0 +1,11 @@
+{
+  "name": "ex8-calculadora",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/calculadora.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
