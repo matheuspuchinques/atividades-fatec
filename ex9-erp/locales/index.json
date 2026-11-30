@@ -1,0 +1,5 @@
+[
+  { "codigo": "pt-BR", "nome": "Português", "sigla": "PT" },
+  { "codigo": "en", "nome": "English", "sigla": "EN" },
+  { "codigo": "es", "nome": "Español", "sigla": "ES" }
+]

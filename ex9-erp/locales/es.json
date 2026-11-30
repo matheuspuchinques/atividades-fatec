@@ -1,0 +1,312 @@
+{
+  "app": {
+    "nome": "ERP Fatec",
+    "rodape": "Proyecto académico de la Fatec Americana. Estructura de ERP (EX9)."
+  },
+  "comum": {
+    "pular": "Ir al contenido",
+    "abrirMenu": "Abrir menú",
+    "fecharMenu": "Cerrar menú",
+    "idioma": "Idioma",
+    "sair": "Salir",
+    "salvar": "Guardar",
+    "cancelar": "Cancelar",
+    "voltar": "Volver",
+    "editar": "Editar",
+    "excluir": "Eliminar",
+    "pesquisar": "Buscar",
+    "limpar": "Borrar",
+    "selecione": "Selecciona",
+    "nenhum": "Ninguno",
+    "opcional": "Opcional.",
+    "semRegistros": "No se encontraron registros.",
+    "acoes": "Acciones",
+    "paginacao": "Paginación",
+    "anterior": "Anterior",
+    "proxima": "Siguiente",
+    "pagina": "Página {{n}}",
+    "encontradoUm": "1 registro encontrado",
+    "encontrados": "{{n}} registros encontrados",
+    "corrija": "Corrige los campos resaltados e inténtalo de nuevo.",
+    "confirmarExcluir": "¿Eliminar {{nome}}? Esta acción no se puede deshacer."
+  },
+  "perfis": {
+    "administrador": "Administrador",
+    "vendedor": "Vendedor",
+    "financeiro": "Finanzas"
+  },
+  "menu": {
+    "aria": "Menú principal",
+    "principal": "Principal",
+    "dashboard": "Panel",
+    "cadastros": "Registros",
+    "clientes": "Clientes",
+    "produtos": "Productos",
+    "fornecedores": "Proveedores",
+    "vendas": "Ventas",
+    "pedidos": "Pedidos",
+    "estoque": "Inventario",
+    "movimentos": "Posición de inventario",
+    "financeiro": "Finanzas",
+    "receber": "Cuentas por cobrar",
+    "pagar": "Cuentas por pagar",
+    "sistema": "Sistema",
+    "logs": "Registro de acciones",
+    "calculadora": "Calculadora"
+  },
+  "login": {
+    "titulo": "Entrar al ERP",
+    "subtitulo": "Usa tu correo y contraseña para acceder al sistema.",
+    "email": "Correo electrónico",
+    "senha": "Contraseña",
+    "entrar": "Entrar",
+    "invalido": "Correo o contraseña incorrectos.",
+    "bloqueado": "Demasiados intentos. Espera un minuto e inténtalo de nuevo."
+  },
+  "dashboard": {
+    "titulo": "Panel",
+    "boasVindas": "¡Hola, {{nome}}! Este es el resumen del negocio.",
+    "ind": {
+      "clientes": "Clientes",
+      "produtos": "Productos",
+      "pedidosAbertos": "Pedidos abiertos",
+      "faturado": "Total facturado",
+      "estoqueBaixo": "Productos con inventario bajo",
+      "aReceber": "Por cobrar",
+      "vencidas": "Cuentas por cobrar vencidas",
+      "aPagar": "Por pagar"
+    },
+    "pedidosRecentes": "Últimos pedidos",
+    "estoqueBaixoTitulo": "Inventario bajo",
+    "semEstoqueBaixo": "Ningún producto por debajo del mínimo."
+  },
+  "clientes": {
+    "titulo": "Clientes",
+    "novo": "Nuevo cliente",
+    "editar": "Editar cliente",
+    "vazio": "No se encontraron clientes.",
+    "buscar": "Buscar por nombre, correo o documento",
+    "col": {
+      "nome": "Nombre",
+      "documento": "Documento",
+      "cidade": "Ciudad",
+      "categoria": "Categoría",
+      "limite": "Límite"
+    },
+    "campo": {
+      "nome": "Nombre completo",
+      "email": "Correo electrónico",
+      "documento": "CPF o CNPJ",
+      "telefone": "Teléfono",
+      "cep": "Código postal (CEP)",
+      "cidade": "Ciudad",
+      "uf": "Estado",
+      "nascimento": "Nacimiento o fundación",
+      "categoria": "Categoría",
+      "limite": "Límite de crédito (BRL)"
+    }
+  },
+  "categorias": {
+    "regular": "Regular",
+    "premium": "Premium",
+    "vip": "VIP"
+  },
+  "produtos": {
+    "titulo": "Productos",
+    "novo": "Nuevo producto",
+    "editar": "Editar producto",
+    "vazio": "No se encontraron productos.",
+    "buscar": "Buscar por código o descripción",
+    "col": {
+      "sku": "Código",
+      "descricao": "Descripción",
+      "categoria": "Categoría",
+      "fornecedor": "Proveedor",
+      "estoque": "Inventario",
+      "preco": "Precio"
+    },
+    "campo": {
+      "sku": "Código (SKU)",
+      "descricao": "Descripción",
+      "categoria": "Categoría",
+      "unidade": "Unidad",
+      "preco": "Precio (BRL)",
+      "estoqueMinimo": "Inventario mínimo",
+      "fornecedor": "Proveedor"
+    },
+    "categoria": {
+      "alimentos": "Alimentos",
+      "bebidas": "Bebidas",
+      "limpeza": "Limpieza",
+      "outros": "Otros"
+    },
+    "unidade": {
+      "un": "un",
+      "kg": "kg",
+      "l": "l",
+      "cx": "caja"
+    }
+  },
+  "fornecedores": {
+    "titulo": "Proveedores",
+    "intro": "El registro de proveedores tendrá el mismo formato que clientes y productos. Por ahora, esta pantalla lista los proveedores existentes.",
+    "col": {
+      "nome": "Nombre",
+      "documento": "CNPJ",
+      "cidade": "Ciudad"
+    },
+    "previsto": {
+      "1": "Registro completo con validación de CNPJ",
+      "2": "Historial de compras por proveedor",
+      "3": "Evaluación de plazos de entrega"
+    }
+  },
+  "vendas": {
+    "titulo": "Pedidos de venta",
+    "intro": "La emisión de pedidos con artículos y descuento automático de inventario se desarrollará en este módulo. Por ahora, esta pantalla lista los pedidos existentes.",
+    "col": {
+      "numero": "Pedido",
+      "data": "Fecha",
+      "cliente": "Cliente",
+      "status": "Estado",
+      "total": "Total"
+    },
+    "previsto": {
+      "1": "Crear pedidos con varios artículos",
+      "2": "Facturación y descuento de inventario",
+      "3": "Generación de cuentas por cobrar"
+    }
+  },
+  "estoque": {
+    "titulo": "Posición de inventario",
+    "intro": "Las entradas, salidas y ajustes de inventario se registrarán en este módulo. Por ahora, esta pantalla muestra la posición actual de cada producto.",
+    "col": {
+      "sku": "Código",
+      "descricao": "Descripción",
+      "quantidade": "Cantidad",
+      "minimo": "Mínimo",
+      "situacao": "Estado"
+    },
+    "baixo": "Bajo",
+    "ok": "Normal",
+    "previsto": {
+      "1": "Entrada de mercancías",
+      "2": "Ajuste de inventario",
+      "3": "Alerta automática de inventario mínimo"
+    }
+  },
+  "receber": {
+    "titulo": "Cuentas por cobrar",
+    "intro": "El registro de cobros y el control de morosidad se desarrollarán aquí. Por ahora, esta pantalla lista las cuentas existentes.",
+    "col": {
+      "cliente": "Cliente"
+    },
+    "previsto": {
+      "1": "Registro de pagos recibidos",
+      "2": "Informe de morosidad",
+      "3": "Alta manual de cuentas"
+    }
+  },
+  "pagar": {
+    "titulo": "Cuentas por pagar",
+    "intro": "El pago a proveedores y la previsión de caja se desarrollarán aquí. Por ahora, esta pantalla lista las cuentas existentes.",
+    "col": {
+      "fornecedor": "Proveedor"
+    },
+    "previsto": {
+      "1": "Registro de pagos realizados",
+      "2": "Previsión de flujo de caja",
+      "3": "Alta a partir de compras"
+    }
+  },
+  "financeiro": {
+    "col": {
+      "vencimento": "Vencimiento",
+      "descricao": "Descripción",
+      "status": "Estado",
+      "valor": "Importe"
+    }
+  },
+  "status": {
+    "aberto": "Abierto",
+    "faturado": "Facturado",
+    "cancelado": "Cancelado",
+    "aberta": "Abierta",
+    "paga": "Pagada",
+    "cancelada": "Cancelada"
+  },
+  "modulos": {
+    "emDesenvolvimento": "Módulo en desarrollo",
+    "previstos": "Funciones previstas",
+    "existentes": "Registros existentes"
+  },
+  "logs": {
+    "titulo": "Registro de acciones",
+    "col": {
+      "data": "Fecha y hora",
+      "usuario": "Usuario",
+      "acao": "Acción",
+      "entidade": "Registro",
+      "detalhe": "Detalle"
+    },
+    "acao": {
+      "login": "Inicio de sesión",
+      "login_falha": "Inicio de sesión fallido",
+      "logout": "Cierre de sesión",
+      "incluir": "Alta",
+      "alterar": "Modificación",
+      "excluir": "Baja"
+    }
+  },
+  "calculadora": {
+    "titulo": "Calculadora",
+    "descricao": "Herramienta del EX8 integrada al ERP."
+  },
+  "flash": {
+    "criado": "Registro creado con éxito.",
+    "atualizado": "Registro actualizado con éxito.",
+    "excluido": "Registro eliminado con éxito.",
+    "inexistente": "Registro no encontrado. Puede que ya se haya eliminado.",
+    "emUso": "No se puede eliminar: este registro está en uso en pedidos, inventario o finanzas."
+  },
+  "formato": {
+    "intl": "es-ES"
+  },
+  "erros": {
+    "obrigatorio": "Completa este campo.",
+    "tamanho_min": "El texto es demasiado corto.",
+    "tamanho_max": "El texto es demasiado largo.",
+    "email_invalido": "Escribe un correo válido, como nombre@dominio.com.",
+    "documento_invalido": "Escribe un CPF o CNPJ válido.",
+    "telefone_invalido": "Escribe un teléfono con código de área, de 10 u 11 dígitos.",
+    "cep_invalido": "Escribe un código postal de 8 dígitos.",
+    "uf_invalida": "Escribe una sigla de estado válida, como SP.",
+    "data_invalida": "Escribe una fecha válida.",
+    "data_futura": "La fecha no puede ser futura.",
+    "categoria_invalida": "Elige una categoría de la lista.",
+    "numero_invalido": "Escribe un número válido.",
+    "numero_negativo": "El valor no puede ser negativo.",
+    "numero_alto": "El valor es demasiado alto.",
+    "duplicado": "Ya existe un registro con este valor.",
+    "sku_invalido": "Usa letras, números, punto, guion o guion bajo (de 2 a 30 caracteres).",
+    "unidade_invalida": "Elige una unidad de la lista.",
+    "inteiro_invalido": "Escribe un número entero.",
+    "fornecedor_invalido": "Elige un proveedor válido.",
+    "acessoNegado": {
+      "titulo": "Acceso denegado",
+      "texto": "Tu perfil no tiene permiso para abrir esta página."
+    },
+    "csrf": {
+      "titulo": "Solicitud no válida",
+      "texto": "No se pudo confirmar el origen del formulario. Vuelve e inténtalo de nuevo."
+    },
+    "naoEncontrada": {
+      "titulo": "Página no encontrada",
+      "texto": "La dirección abierta no existe en este sistema."
+    },
+    "interno": {
+      "titulo": "Error inesperado",
+      "texto": "Algo salió mal. Inténtalo de nuevo en unos instantes."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<%- include('partials/topo') %>
+<form class="login form" method="post" action="/login" novalidate>
+<h1><%= t('login.titulo') %></h1>
+<p class="suave"><%= t('login.subtitulo') %></p>
+<% if (erro) { %><div class="aviso erro-geral" role="alert"><%= erro %></div><% } %>
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="campo">
+<label for="email"><%= t('login.email') %></label>
+<input id="email" name="email" type="email" value="<%= email %>" autocomplete="username" required autofocus>
+</div>
+<div class="campo">
+<label for="senha"><%= t('login.senha') %></label>
+<input id="senha" name="senha" type="password" autocomplete="current-password" required>
+</div>
+<button class="botao" type="submit"><%= t('login.entrar') %></button>
+</form>
+<%- include('partials/rodape') %>

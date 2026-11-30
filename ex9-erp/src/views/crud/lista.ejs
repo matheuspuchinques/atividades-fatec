@@ -1,0 +1,56 @@
+<%- include('../partials/topo') %>
+<% const ctx = { t, fmt }; %>
+<div class="cabecalho-pagina">
+<h1><%= t(cfg.tituloKey) %></h1>
+<% if (podeEscrever) { %><a class="botao" href="<%= cfg.rota %>/novo"><%= t(cfg.novoKey) %></a><% } %>
+</div>
+<form class="busca" method="get" action="<%= cfg.rota %>" role="search">
+<label class="visually-hidden" for="busca"><%= t(cfg.buscaKey) %></label>
+<input id="busca" name="busca" type="search" value="<%= busca %>" placeholder="<%= t(cfg.buscaKey) %>" maxlength="100">
+<button class="botao" type="submit"><%= t('comum.pesquisar') %></button>
+<% if (busca) { %><a class="botao secundario" href="<%= cfg.rota %>"><%= t('comum.limpar') %></a><% } %>
+</form>
+<p class="resumo" aria-live="polite"><%= total === 1 ? t('comum.encontradoUm') : t('comum.encontrados', { n: fmt.numero(total) }) %><%= busca ? ' - "' + busca + '"' : '' %></p>
+<% if (itens.length === 0) { %>
+<div class="vazio"><p><%= t(cfg.vazioKey) %></p></div>
+<% } else { %>
+<table>
+<caption class="visually-hidden"><%= t(cfg.tituloKey) %></caption>
+<thead>
+<tr>
+<% cfg.colunas.forEach(col => { %><th<%- col.num ? ' class="num"' : '' %> scope="col"><%= t(col.rotuloKey) %></th><% }) %>
+<% if (podeEscrever) { %><th class="num" scope="col"><%= t('comum.acoes') %></th><% } %>
+</tr>
+</thead>
+<tbody>
+<% itens.forEach(row => { %>
+<tr>
+<% cfg.colunas.forEach(col => { %>
+<td<%- col.num || (col.alerta && col.alerta(row)) ? ' class="' + (col.num ? 'num' : '') + (col.alerta && col.alerta(row) ? ' alerta' : '') + '"' : '' %> data-rotulo="<%= t(col.rotuloKey) %>"><% if (col.selo) { %><span class="selo <%= col.selo(row) %>"><%= col.valor(row, ctx) %></span><% } else { %><%= col.valor(row, ctx) %><% } %></td>
+<% }) %>
+<% if (podeEscrever) { %>
+<td class="num" data-rotulo="<%= t('comum.acoes') %>">
+<div class="acoes-celula">
+<a class="botao secundario pequeno" href="<%= cfg.rota %>/<%= row.id %>/editar" aria-label="<%= t('comum.editar') %> <%= cfg.rotuloRegistro(row) %>"><%= t('comum.editar') %></a>
+<form method="post" action="<%= cfg.rota %>/<%= row.id %>/excluir" data-confirmar="<%= t('comum.confirmarExcluir', { nome: cfg.rotuloRegistro(row) }) %>">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<button class="botao perigo pequeno" type="submit" aria-label="<%= t('comum.excluir') %> <%= cfg.rotuloRegistro(row) %>"><%= t('comum.excluir') %></button>
+</form>
+</div>
+</td>
+<% } %>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% if (totalPaginas > 1) { %>
+<nav aria-label="<%= t('comum.paginacao') %>">
+<ul class="paginacao">
+<% if (pagina > 1) { %><li><a href="<%= link(pagina - 1) %>" rel="prev"><%= t('comum.anterior') %></a></li><% } else { %><li><span class="desativado"><%= t('comum.anterior') %></span></li><% } %>
+<% paginas.forEach(p => { %><li><a href="<%= link(p) %>"<%- p === pagina ? ' aria-current="page"' : '' %> aria-label="<%= t('comum.pagina', { n: p }) %>"><%= p %></a></li><% }) %>
+<% if (pagina < totalPaginas) { %><li><a href="<%= link(pagina + 1) %>" rel="next"><%= t('comum.proxima') %></a></li><% } else { %><li><span class="desativado"><%= t('comum.proxima') %></span></li><% } %>
+</ul>
+</nav>
+<% } %>
+<% } %>
+<%- include('../partials/rodape') %>

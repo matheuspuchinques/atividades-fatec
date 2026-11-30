@@ -1,0 +1,16 @@
+<% const semMenu = locals.semMenu === true || !usuario; %>
+</main>
+<% if (!semMenu) { %>
+</div>
+<% } %>
+<footer class="rodape">
+<div class="container">
+<p><%= t('app.rodape') %></p>
+</div>
+</footer>
+<% if (locals.scripts) { scripts.forEach(s => { %><script src="<%= s %>"></script>
+<% }) } %>
+<script src="/js/menu.js"></script>
+<script src="/js/pagina.js"></script>
+</body>
+</html>

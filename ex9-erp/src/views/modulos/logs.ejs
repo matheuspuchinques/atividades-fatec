@@ -1,0 +1,34 @@
+<%- include('../partials/topo') %>
+<div class="cabecalho-pagina">
+<h1><%= titulo %></h1>
+</div>
+<p class="resumo"><%= total === 1 ? t('comum.encontradoUm') : t('comum.encontrados', { n: fmt.numero(total) }) %></p>
+<% if (itens.length === 0) { %>
+<div class="vazio"><p><%= t('comum.semRegistros') %></p></div>
+<% } else { %>
+<table>
+<caption class="visually-hidden"><%= titulo %></caption>
+<thead><tr><th scope="col"><%= t('logs.col.data') %></th><th scope="col"><%= t('logs.col.usuario') %></th><th scope="col"><%= t('logs.col.acao') %></th><th scope="col"><%= t('logs.col.entidade') %></th><th scope="col"><%= t('logs.col.detalhe') %></th></tr></thead>
+<tbody>
+<% itens.forEach(l => { %>
+<tr>
+<td data-rotulo="<%= t('logs.col.data') %>"><%= fmt.dataHora(l.criado_em) %></td>
+<td data-rotulo="<%= t('logs.col.usuario') %>"><%= l.usuario_nome || '-' %></td>
+<td data-rotulo="<%= t('logs.col.acao') %>"><span class="selo <%= l.acao === 'login_falha' ? 'cancelado' : '' %>"><%= t('logs.acao.' + l.acao) %></span></td>
+<td data-rotulo="<%= t('logs.col.entidade') %>"><%= l.entidade ? l.entidade + (l.entidade_id ? ' #' + l.entidade_id : '') : '-' %></td>
+<td data-rotulo="<%= t('logs.col.detalhe') %>"><%= l.detalhe || '-' %></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% if (totalPaginas > 1) { %>
+<nav aria-label="<%= t('comum.paginacao') %>">
+<ul class="paginacao">
+<% if (pagina > 1) { %><li><a href="<%= link(pagina - 1) %>" rel="prev"><%= t('comum.anterior') %></a></li><% } else { %><li><span class="desativado"><%= t('comum.anterior') %></span></li><% } %>
+<% paginas.forEach(p => { %><li><a href="<%= link(p) %>"<%- p === pagina ? ' aria-current="page"' : '' %> aria-label="<%= t('comum.pagina', { n: p }) %>"><%= p %></a></li><% }) %>
+<% if (pagina < totalPaginas) { %><li><a href="<%= link(pagina + 1) %>" rel="next"><%= t('comum.proxima') %></a></li><% } else { %><li><span class="desativado"><%= t('comum.proxima') %></span></li><% } %>
+</ul>
+</nav>
+<% } %>
+<% } %>
+<%- include('../partials/rodape') %>

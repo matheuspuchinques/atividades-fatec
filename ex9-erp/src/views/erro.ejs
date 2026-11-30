@@ -1,0 +1,7 @@
+<%- include('partials/topo') %>
+<div class="vazio">
+<h1><%= codigo %> - <%= titulo %></h1>
+<p><%= mensagem %></p>
+<a class="botao" href="<%= usuario ? '/dashboard' : '/login' %>"><%= t('comum.voltar') %></a>
+</div>
+<%- include('partials/rodape') %>

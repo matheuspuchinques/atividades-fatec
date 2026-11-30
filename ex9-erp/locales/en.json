@@ -1,0 +1,312 @@
+{
+  "app": {
+    "nome": "Fatec ERP",
+    "rodape": "Academic project from Fatec Americana. ERP structure (EX9)."
+  },
+  "comum": {
+    "pular": "Skip to content",
+    "abrirMenu": "Open menu",
+    "fecharMenu": "Close menu",
+    "idioma": "Language",
+    "sair": "Sign out",
+    "salvar": "Save",
+    "cancelar": "Cancel",
+    "voltar": "Back",
+    "editar": "Edit",
+    "excluir": "Delete",
+    "pesquisar": "Search",
+    "limpar": "Clear",
+    "selecione": "Select",
+    "nenhum": "None",
+    "opcional": "Optional.",
+    "semRegistros": "No records found.",
+    "acoes": "Actions",
+    "paginacao": "Pagination",
+    "anterior": "Previous",
+    "proxima": "Next",
+    "pagina": "Page {{n}}",
+    "encontradoUm": "1 record found",
+    "encontrados": "{{n}} records found",
+    "corrija": "Fix the highlighted fields and try again.",
+    "confirmarExcluir": "Delete {{nome}}? This action cannot be undone."
+  },
+  "perfis": {
+    "administrador": "Administrator",
+    "vendedor": "Salesperson",
+    "financeiro": "Finance"
+  },
+  "menu": {
+    "aria": "Main menu",
+    "principal": "Main",
+    "dashboard": "Dashboard",
+    "cadastros": "Records",
+    "clientes": "Customers",
+    "produtos": "Products",
+    "fornecedores": "Suppliers",
+    "vendas": "Sales",
+    "pedidos": "Orders",
+    "estoque": "Inventory",
+    "movimentos": "Stock position",
+    "financeiro": "Finance",
+    "receber": "Accounts receivable",
+    "pagar": "Accounts payable",
+    "sistema": "System",
+    "logs": "Action log",
+    "calculadora": "Calculator"
+  },
+  "login": {
+    "titulo": "Sign in to the ERP",
+    "subtitulo": "Use your email and password to access the system.",
+    "email": "Email",
+    "senha": "Password",
+    "entrar": "Sign in",
+    "invalido": "Incorrect email or password.",
+    "bloqueado": "Too many attempts. Wait a minute and try again."
+  },
+  "dashboard": {
+    "titulo": "Dashboard",
+    "boasVindas": "Hello, {{nome}}! Here is the business summary.",
+    "ind": {
+      "clientes": "Customers",
+      "produtos": "Products",
+      "pedidosAbertos": "Open orders",
+      "faturado": "Total invoiced",
+      "estoqueBaixo": "Low-stock products",
+      "aReceber": "Receivable",
+      "vencidas": "Overdue receivables",
+      "aPagar": "Payable"
+    },
+    "pedidosRecentes": "Latest orders",
+    "estoqueBaixoTitulo": "Low stock",
+    "semEstoqueBaixo": "No product is below the minimum."
+  },
+  "clientes": {
+    "titulo": "Customers",
+    "novo": "New customer",
+    "editar": "Edit customer",
+    "vazio": "No customers found.",
+    "buscar": "Search by name, email or document",
+    "col": {
+      "nome": "Name",
+      "documento": "Document",
+      "cidade": "City",
+      "categoria": "Category",
+      "limite": "Limit"
+    },
+    "campo": {
+      "nome": "Full name",
+      "email": "Email",
+      "documento": "CPF or CNPJ",
+      "telefone": "Phone",
+      "cep": "Postal code (CEP)",
+      "cidade": "City",
+      "uf": "State",
+      "nascimento": "Birth or founding date",
+      "categoria": "Category",
+      "limite": "Credit limit (BRL)"
+    }
+  },
+  "categorias": {
+    "regular": "Regular",
+    "premium": "Premium",
+    "vip": "VIP"
+  },
+  "produtos": {
+    "titulo": "Products",
+    "novo": "New product",
+    "editar": "Edit product",
+    "vazio": "No products found.",
+    "buscar": "Search by code or description",
+    "col": {
+      "sku": "Code",
+      "descricao": "Description",
+      "categoria": "Category",
+      "fornecedor": "Supplier",
+      "estoque": "Stock",
+      "preco": "Price"
+    },
+    "campo": {
+      "sku": "Code (SKU)",
+      "descricao": "Description",
+      "categoria": "Category",
+      "unidade": "Unit",
+      "preco": "Price (BRL)",
+      "estoqueMinimo": "Minimum stock",
+      "fornecedor": "Supplier"
+    },
+    "categoria": {
+      "alimentos": "Food",
+      "bebidas": "Beverages",
+      "limpeza": "Cleaning",
+      "outros": "Other"
+    },
+    "unidade": {
+      "un": "unit",
+      "kg": "kg",
+      "l": "l",
+      "cx": "box"
+    }
+  },
+  "fornecedores": {
+    "titulo": "Suppliers",
+    "intro": "The supplier records will follow the same format as customers and products. For now, this page lists the existing suppliers.",
+    "col": {
+      "nome": "Name",
+      "documento": "CNPJ",
+      "cidade": "City"
+    },
+    "previsto": {
+      "1": "Full record with CNPJ validation",
+      "2": "Purchase history per supplier",
+      "3": "Delivery time evaluation"
+    }
+  },
+  "vendas": {
+    "titulo": "Sales orders",
+    "intro": "Order entry with items and automatic stock deduction will be built in this module. For now, this page lists the existing orders.",
+    "col": {
+      "numero": "Order",
+      "data": "Date",
+      "cliente": "Customer",
+      "status": "Status",
+      "total": "Total"
+    },
+    "previsto": {
+      "1": "Create orders with several items",
+      "2": "Invoicing and stock deduction",
+      "3": "Receivables generation"
+    }
+  },
+  "estoque": {
+    "titulo": "Stock position",
+    "intro": "Stock receipts, issues and adjustments will be recorded in this module. For now, this page shows the current position of each product.",
+    "col": {
+      "sku": "Code",
+      "descricao": "Description",
+      "quantidade": "Quantity",
+      "minimo": "Minimum",
+      "situacao": "Status"
+    },
+    "baixo": "Low",
+    "ok": "Normal",
+    "previsto": {
+      "1": "Goods receipt",
+      "2": "Inventory adjustment",
+      "3": "Automatic minimum-stock alert"
+    }
+  },
+  "receber": {
+    "titulo": "Accounts receivable",
+    "intro": "Payment settlement and delinquency control will be built here. For now, this page lists the existing accounts.",
+    "col": {
+      "cliente": "Customer"
+    },
+    "previsto": {
+      "1": "Settlement of received payments",
+      "2": "Delinquency report",
+      "3": "Manual account entry"
+    }
+  },
+  "pagar": {
+    "titulo": "Accounts payable",
+    "intro": "Supplier payments and cash forecasting will be built here. For now, this page lists the existing accounts.",
+    "col": {
+      "fornecedor": "Supplier"
+    },
+    "previsto": {
+      "1": "Settlement of payments made",
+      "2": "Cash flow forecast",
+      "3": "Entry from purchases"
+    }
+  },
+  "financeiro": {
+    "col": {
+      "vencimento": "Due date",
+      "descricao": "Description",
+      "status": "Status",
+      "valor": "Amount"
+    }
+  },
+  "status": {
+    "aberto": "Open",
+    "faturado": "Invoiced",
+    "cancelado": "Canceled",
+    "aberta": "Open",
+    "paga": "Paid",
+    "cancelada": "Canceled"
+  },
+  "modulos": {
+    "emDesenvolvimento": "Module under development",
+    "previstos": "Planned features",
+    "existentes": "Existing records"
+  },
+  "logs": {
+    "titulo": "Action log",
+    "col": {
+      "data": "Date and time",
+      "usuario": "User",
+      "acao": "Action",
+      "entidade": "Record",
+      "detalhe": "Detail"
+    },
+    "acao": {
+      "login": "Login",
+      "login_falha": "Failed login",
+      "logout": "Logout",
+      "incluir": "Create",
+      "alterar": "Update",
+      "excluir": "Delete"
+    }
+  },
+  "calculadora": {
+    "titulo": "Calculator",
+    "descricao": "EX8 tool integrated into the ERP."
+  },
+  "flash": {
+    "criado": "Record created successfully.",
+    "atualizado": "Record updated successfully.",
+    "excluido": "Record deleted successfully.",
+    "inexistente": "Record not found. It may have been deleted already.",
+    "emUso": "Cannot delete: this record is in use by orders, stock or finance."
+  },
+  "formato": {
+    "intl": "en-US"
+  },
+  "erros": {
+    "obrigatorio": "Fill in this field.",
+    "tamanho_min": "The text is too short.",
+    "tamanho_max": "The text is too long.",
+    "email_invalido": "Enter a valid email, such as name@domain.com.",
+    "documento_invalido": "Enter a valid CPF or CNPJ.",
+    "telefone_invalido": "Enter a phone number with area code, 10 or 11 digits.",
+    "cep_invalido": "Enter a postal code with 8 digits.",
+    "uf_invalida": "Enter a valid state code, such as SP.",
+    "data_invalida": "Enter a valid date.",
+    "data_futura": "The date cannot be in the future.",
+    "categoria_invalida": "Choose a category from the list.",
+    "numero_invalido": "Enter a valid number.",
+    "numero_negativo": "The value cannot be negative.",
+    "numero_alto": "The value is too high.",
+    "duplicado": "A record with this value already exists.",
+    "sku_invalido": "Use letters, numbers, dot, hyphen or underscore (2 to 30 characters).",
+    "unidade_invalida": "Choose a unit from the list.",
+    "inteiro_invalido": "Enter a whole number.",
+    "fornecedor_invalido": "Choose a valid supplier.",
+    "acessoNegado": {
+      "titulo": "Access denied",
+      "texto": "Your role does not have permission to open this page."
+    },
+    "csrf": {
+      "titulo": "Invalid request",
+      "texto": "The origin of the form could not be confirmed. Go back and try again."
+    },
+    "naoEncontrada": {
+      "titulo": "Page not found",
+      "texto": "The address you opened does not exist in this system."
+    },
+    "interno": {
+      "titulo": "Unexpected error",
+      "texto": "Something went wrong. Try again shortly."
+    }
+  }
+}

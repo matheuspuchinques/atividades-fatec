@@ -1,0 +1,50 @@
+<% const semMenu = locals.semMenu === true || !usuario; %>
+<!DOCTYPE html>
+<html lang="<%= idioma %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= titulo %> | <%= t('app.nome') %></title>
+<link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="<%= semMenu ? 'sem-menu' : 'com-menu' %>">
+<a class="pular" href="#conteudo"><%= t('comum.pular') %></a>
+<% if (!semMenu) { %>
+<header class="topo-erp">
+<button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="<%= t('comum.abrirMenu') %>" data-abrir="<%= t('comum.abrirMenu') %>" data-fechar="<%= t('comum.fecharMenu') %>"><span></span><span></span><span></span></button>
+<a class="marca" href="/dashboard"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b7a75"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><%= t('app.nome') %></span></a>
+<div class="topo-direita">
+<nav class="idiomas" aria-label="<%= t('comum.idioma') %>">
+<% idiomas.forEach(i => { %><a href="/idioma/<%= i.codigo %>?voltar=<%= encodeURIComponent(urlAtual) %>" lang="<%= i.codigo %>" title="<%= i.nome %>"<%- i.codigo === idioma ? ' aria-current="true"' : '' %>><%= i.sigla %></a><% }) %>
+</nav>
+<span class="usuario-info"><span class="usuario-nome"><%= usuario.nome %></span><span class="selo"><%= t('perfis.' + usuario.perfil) %></span></span>
+<form method="post" action="/logout">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<button class="botao secundario pequeno" type="submit"><%= t('comum.sair') %></button>
+</form>
+</div>
+</header>
+<div class="corpo-erp">
+<aside class="lateral" id="menu">
+<nav aria-label="<%= t('menu.aria') %>">
+<% menu.forEach(grupo => { %>
+<p class="grupo-menu"><%= t(grupo.tituloKey) %></p>
+<ul>
+<% grupo.itens.forEach(item => { %>
+<li><a href="<%= item.rota %>"<%- (caminho + '/').startsWith(item.rota + '/') ? ' aria-current="page"' : '' %>><%= t(item.rotuloKey) %></a></li>
+<% }) %>
+</ul>
+<% }) %>
+</nav>
+</aside>
+<div class="fundo-menu" id="fundo-menu"></div>
+<main id="conteudo" class="conteudo">
+<% } else { %>
+<nav class="idiomas topo-login" aria-label="<%= t('comum.idioma') %>">
+<% idiomas.forEach(i => { %><a href="/idioma/<%= i.codigo %>?voltar=<%= encodeURIComponent(urlAtual) %>" lang="<%= i.codigo %>" title="<%= i.nome %>"<%- i.codigo === idioma ? ' aria-current="true"' : '' %>><%= i.sigla %></a><% }) %>
+</nav>
+<main id="conteudo" class="conteudo-simples">
+<% } %>
+<% if (locals.flash) { %>
+<div class="aviso <%= flash.tipo === 'ok' ? 'ok' : 'erro-geral' %>" role="status"><%= flash.texto %></div>
+<% } %>

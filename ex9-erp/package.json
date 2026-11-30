@@ -1,0 +1,22 @@
+{
+  "name": "ex9-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EX9 - Estrutura de um ERP web (MVC, módulos, perfis, i18n)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "verificar-i18n": "node scripts/verificar-traducoes.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}

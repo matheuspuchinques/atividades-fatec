@@ -1,0 +1,55 @@
+<%- include('partials/topo') %>
+<div class="cabecalho-pagina">
+<h1><%= t('dashboard.titulo') %></h1>
+</div>
+<p class="suave"><%= t('dashboard.boasVindas', { nome: usuario.nome }) %></p>
+<div class="indicadores">
+<% indicadores.forEach(i => { %>
+<div class="indicador<%= i.alerta && i.valor > 0 ? ' alerta' : '' %>">
+<span class="indicador-rotulo"><%= t('dashboard.ind.' + i.chave) %></span>
+<strong class="indicador-valor"><%= i.tipo === 'moeda' ? fmt.moeda(i.valor) : fmt.numero(i.valor) %></strong>
+</div>
+<% }) %>
+</div>
+<div class="duas-colunas">
+<% if (pedidos) { %>
+<section class="cartao" aria-labelledby="t-pedidos">
+<h2 id="t-pedidos"><%= t('dashboard.pedidosRecentes') %></h2>
+<% if (pedidos.length === 0) { %><p class="suave"><%= t('comum.semRegistros') %></p><% } else { %>
+<table>
+<thead><tr><th scope="col"><%= t('vendas.col.numero') %></th><th scope="col"><%= t('vendas.col.cliente') %></th><th scope="col"><%= t('vendas.col.status') %></th><th class="num" scope="col"><%= t('vendas.col.total') %></th></tr></thead>
+<tbody>
+<% pedidos.forEach(p => { %>
+<tr>
+<td data-rotulo="<%= t('vendas.col.numero') %>">#<%= p.id %></td>
+<td data-rotulo="<%= t('vendas.col.cliente') %>"><%= p.cliente %></td>
+<td data-rotulo="<%= t('vendas.col.status') %>"><span class="selo <%= p.status %>"><%= t('status.' + p.status) %></span></td>
+<td class="num" data-rotulo="<%= t('vendas.col.total') %>"><%= fmt.moeda(p.total) %></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% } %>
+</section>
+<% } %>
+<% if (estoqueBaixo) { %>
+<section class="cartao" aria-labelledby="t-estoque">
+<h2 id="t-estoque"><%= t('dashboard.estoqueBaixoTitulo') %></h2>
+<% if (estoqueBaixo.length === 0) { %><p class="suave"><%= t('dashboard.semEstoqueBaixo') %></p><% } else { %>
+<table>
+<thead><tr><th scope="col"><%= t('estoque.col.descricao') %></th><th class="num" scope="col"><%= t('estoque.col.quantidade') %></th><th class="num" scope="col"><%= t('estoque.col.minimo') %></th></tr></thead>
+<tbody>
+<% estoqueBaixo.forEach(p => { %>
+<tr>
+<td data-rotulo="<%= t('estoque.col.descricao') %>"><%= p.descricao %></td>
+<td class="num alerta" data-rotulo="<%= t('estoque.col.quantidade') %>"><%= fmt.numero(p.quantidade) %></td>
+<td class="num" data-rotulo="<%= t('estoque.col.minimo') %>"><%= fmt.numero(p.estoque_minimo) %></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% } %>
+</section>
+<% } %>
+</div>
+<%- include('partials/rodape') %>

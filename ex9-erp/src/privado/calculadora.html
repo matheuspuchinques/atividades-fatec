@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora</title>
+<style>
+:root{color-scheme:light;--bg:#e8edf0;--card:#fbfcfd;--text:#14222b;--muted:#5f7380;--key:#edf1f4;--op:#d6ece9;--op-t:#075e59;--acc:#0b7a75;--acc-t:#fff;--danger:#c0332b;--border:#d5dde2;--shadow:0 12px 32px rgba(20,34,43,.12)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1216;--card:#121b20;--text:#e8f0f3;--muted:#8aa0ac;--key:#1b272d;--op:#16403f;--op-t:#7fe3d9;--acc:#2fbfb3;--acc-t:#06201e;--danger:#ff7a70;--border:#24333a;--shadow:0 12px 32px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:1rem;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{width:min(100%,56rem);display:grid;gap:1rem}
+@media(min-width:48rem){.app{grid-template-columns:minmax(0,26rem) minmax(0,1fr);align-items:start}}
+.calc,.hist{background:var(--card);border:1px solid var(--border);border-radius:1.5rem;box-shadow:var(--shadow);padding:1rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+h1{font-size:1.1rem;font-weight:600;margin:0}
+.tools{display:flex;gap:.5rem}
+.btn{font:inherit;font-size:.95rem;min-height:2.75rem;min-width:2.75rem;padding:0 .9rem;border-radius:.75rem;border:1px solid var(--border);background:var(--key);color:var(--text);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
+.display{min-height:7.5rem;padding:.75rem .5rem 1rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;text-align:right}
+.expr{color:var(--muted);font-size:1.1rem;white-space:nowrap;overflow:hidden}
+.main{font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.main.err{font-size:1.2rem;color:var(--danger)}
+.keys,.sci{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.sci{margin-bottom:.5rem}
+.k{font:inherit;font-size:1.35rem;min-height:3.5rem;border:0;border-radius:1rem;background:var(--key);color:var(--text);cursor:pointer;touch-action:manipulation;transition:transform .08s,filter .15s}
+.sci .k{font-size:1.05rem;min-height:3rem}
+.k-fn{color:var(--acc)}
+.k-op{background:var(--op);color:var(--op-t)}
+.k-eq{background:var(--acc);color:var(--acc-t)}
+.k:hover,.btn:hover{filter:brightness(.95)}
+.k:active,.k.pressed{transform:scale(.94)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hist summary{cursor:pointer;font-weight:600;min-height:2.75rem;display:flex;align-items:center}
+.hist ul{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.4rem;max-height:26rem;overflow:auto}
+.hist li button{width:100%;font:inherit;text-align:right;display:grid;gap:.15rem;min-height:3rem;padding:.5rem .75rem;border:1px solid var(--border);border-radius:.75rem;background:var(--key);color:var(--text);cursor:pointer}
+.hist small{color:var(--muted);overflow-wrap:anywhere}
+.hist strong{overflow-wrap:anywhere}
+.empty{color:var(--muted);font-size:.95rem;padding:.5rem 0}
+@media(prefers-reduced-motion:reduce){.k{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="calc" aria-label="Calculadora">
+<header class="bar">
+<h1>Calculadora</h1>
+<div class="tools">
+<button type="button" class="btn" id="sciBtn" aria-pressed="false">Científica</button>
+<button type="button" class="btn" id="themeBtn" aria-label="Alternar tema claro e escuro">☾</button>
+</div>
+</header>
+<div class="display" role="status" aria-live="polite">
+<div class="expr" id="expr"></div>
+<div class="main" id="main">0</div>
+</div>
+<div class="sci" id="sci" hidden></div>
+<div class="keys" id="keys"></div>
+</section>
+<details class="hist" id="hist" open>
+<summary>Histórico</summary>
+<ul id="histList"></ul>
+<button type="button" class="btn" id="histClear">Limpar histórico</button>
+</details>
+</main>
+<script>
+(() => {
+const OPS = '+−×÷^';
+const NUM = /(\d+\.?\d*|\.\d+)$/;
+const VAL = /[\d.)%π]$/;
+const PLAIN = /^−?(\d+\.?\d*|\.\d+)$/;
+
+let expr = '';
+let result = null;
+let done = false;
+let error = null;
+let angle = 'deg';
+let history = [];
+
+const $ = id => document.getElementById(id);
+const exprEl = $('expr');
+const mainEl = $('main');
+const sciEl = $('sci');
+const keysEl = $('keys');
+const listEl = $('histList');
+const histEl = $('hist');
+const sciBtn = $('sciBtn');
+const themeBtn = $('themeBtn');
+const clearBtn = $('histClear');
+const root = document.documentElement;
+
+const BASIC = [
+  ['C', 'clear', null, 'k-fn', 'Limpar tudo'],
+  ['⌫', 'back', null, 'k-fn', 'Apagar último dígito'],
+  ['%', 'pct', null, 'k-fn', 'Porcentagem'],
+  ['÷', 'op', '÷', 'k-op', 'Dividir'],
+  ['7', 'digit', '7'], ['8', 'digit', '8'], ['9', 'digit', '9'],
+  ['×', 'op', '×', 'k-op', 'Multiplicar'],
+  ['4', 'digit', '4'], ['5', 'digit', '5'], ['6', 'digit', '6'],
+  ['−', 'op', '−', 'k-op', 'Subtrair'],
+  ['1', 'digit', '1'], ['2', 'digit', '2'], ['3', 'digit', '3'],
+  ['+', 'op', '+', 'k-op', 'Somar'],
+  ['+/−', 'sign', null, 'k-fn', 'Trocar sinal'],
+  ['0', 'digit', '0'],
+  [',', 'dot', null, '', 'Vírgula decimal'],
+  ['=', 'eq', null, 'k-eq', 'Calcular']
+];
+
+const SCI = [
+  ['sin', 'fn', 'sin', 'k-fn', 'Seno'],
+  ['cos', 'fn', 'cos', 'k-fn', 'Cosseno'],
+  ['tan', 'fn', 'tan', 'k-fn', 'Tangente'],
+  ['ln', 'fn', 'ln', 'k-fn', 'Logaritmo natural'],
+  ['log', 'fn', 'log', 'k-fn', 'Logaritmo na base 10'],
+  ['√', 'fn', '√', 'k-fn', 'Raiz quadrada'],
+  ['x²', 'pow', '2', 'k-fn', 'Elevar ao quadrado'],
+  ['xʸ', 'pow', 'y', 'k-fn', 'Potência'],
+  ['π', 'pi', null, 'k-fn', 'Pi'],
+  ['(', 'lp', null, 'k-fn', 'Abrir parênteses'],
+  [')', 'rp', null, 'k-fn', 'Fechar parênteses'],
+  ['DEG', 'mode', null, 'k-fn', 'Alternar graus e radianos']
+];
+
+function buildKeys(target, defs) {
+  for (const [label, action, value, cls, aria] of defs) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'k ' + (cls || '');
+    b.textContent = label;
+    b.dataset.a = action;
+    if (value !== null) b.dataset.v = value;
+    if (aria) b.setAttribute('aria-label', aria);
+    target.appendChild(b);
+  }
+}
+
+const r12 = v => Number(v.toPrecision(12));
+const clean = v => (Math.abs(v) < 1e-12 ? 0 : v);
+const raw = n => (n + 0).toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 20 }).replace('-', '−');
+const num = s => Number(s.replace('−', '-'));
+const pretty = s => s.replace(/\./g, ',');
+
+function fmt(n) {
+  n += 0;
+  if (n === 0) return '0';
+  const a = Math.abs(n);
+  const texto = a >= 1e15 || a < 1e-9 ? n.toExponential().replace('.', ',') : n.toLocaleString('pt-BR', { maximumFractionDigits: 12 });
+  return texto.replace(/-/g, '−');
+}
+
+function tokenize(s) {
+  const out = [];
+  let i = 0;
+  while (i < s.length) {
+    const rest = s.slice(i);
+    const n = rest.match(/^(\d+\.?\d*|\.\d+)/);
+    if (n) {
+      out.push({ k: 'n', v: parseFloat(n[0]) });
+      i += n[0].length;
+      continue;
+    }
+    const f = rest.match(/^(sin|cos|tan|ln|log|√)/);
+    if (f) {
+      out.push({ k: 'f', v: f[0] });
+      i += f[0].length;
+      continue;
+    }
+    if ('+−×÷^%()π'.includes(rest[0])) {
+      out.push({ k: rest[0] });
+      i++;
+      continue;
+    }
+    throw new Error('Expressão inválida');
+  }
+  return out;
+}
+
+function applyFn(f, x) {
+  const rad = angle === 'deg' ? (x * Math.PI) / 180 : x;
+  switch (f) {
+    case 'sin': return clean(Math.sin(rad));
+    case 'cos': return clean(Math.cos(rad));
+    case 'tan':
+      if (Math.abs(Math.cos(rad)) < 1e-12) throw new Error('Tangente indefinida');
+      return clean(Math.tan(rad));
+    case 'ln':
+      if (x <= 0) throw new Error('Logaritmo inválido');
+      return Math.log(x);
+    case 'log':
+      if (x <= 0) throw new Error('Logaritmo inválido');
+      return Math.log10(x);
+    case '√':
+      if (x < 0) throw new Error('Raiz de número negativo');
+      return Math.sqrt(x);
+  }
+  throw new Error('Expressão inválida');
+}
+
+function calc(src) {
+  let s = src.replace(/[+−×÷^]+$/, '');
+  const open = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+  if (open > 0) s += ')'.repeat(open);
+  if (!s) throw new Error('Expressão vazia');
+  const t = tokenize(s);
+  let p = 0;
+  const peek = () => (t[p] ? t[p].k : null);
+  const take = () => t[p++];
+  const close = () => {
+    if (peek() !== ')') throw new Error('Expressão inválida');
+    p++;
+  };
+  const additive = () => {
+    let l = multiplicative();
+    while (peek() === '+' || peek() === '−') {
+      const o = take().k;
+      const r = multiplicative();
+      const rv = r.pct ? l.v * r.v : r.v;
+      l = { v: r12(o === '+' ? l.v + rv : l.v - rv), pct: false };
+    }
+    return l;
+  };
+  const multiplicative = () => {
+    let l = unary();
+    while (peek() === '×' || peek() === '÷') {
+      const o = take().k;
+      const r = unary();
+      if (o === '÷') {
+        if (r.v === 0) throw new Error('Divisão por zero');
+        l = { v: r12(l.v / r.v), pct: false };
+      } else {
+        l = { v: r12(l.v * r.v), pct: false };
+      }
+    }
+    return l;
+  };
+  const unary = () => {
+    if (peek() === '−') {
+      take();
+      return { v: -unary().v, pct: false };
+    }
+    if (peek() === '+') {
+      take();
+      return unary();
+    }
+    return power();
+  };
+  const power = () => {
+    const b = postfix();
+    if (peek() === '^') {
+      take();
+      const e = unary();
+      const v = Math.pow(b.v, e.v);
+      if (!Number.isFinite(v)) throw new Error('Resultado inválido');
+      return { v: r12(v), pct: false };
+    }
+    return b;
+  };
+  const postfix = () => {
+    let o = primary();
+    while (peek() === '%') {
+      take();
+      o = { v: o.v / 100, pct: true };
+    }
+    return o;
+  };
+  const primary = () => {
+    const x = take();
+    if (!x) throw new Error('Expressão inválida');
+    if (x.k === 'n') return { v: x.v, pct: false };
+    if (x.k === 'π') return { v: Math.PI, pct: false };
+    if (x.k === '(') {
+      const o = additive();
+      close();
+      return { v: o.v, pct: false };
+    }
+    if (x.k === 'f') {
+      if (peek() !== '(') throw new Error('Expressão inválida');
+      take();
+      const o = additive();
+      close();
+      return { v: applyFn(x.v, o.v), pct: false };
+    }
+    throw new Error('Expressão inválida');
+  };
+  const out = additive();
+  if (p !== t.length) throw new Error('Expressão inválida');
+  if (!Number.isFinite(out.v)) throw new Error('Resultado fora do limite');
+  return r12(out.v) + 0;
+}
+
+function fresh() {
+  if (error) {
+    expr = '';
+    result = null;
+    done = false;
+    error = null;
+  }
+}
+
+function startNew() {
+  fresh();
+  if (done) {
+    expr = '';
+    result = null;
+    done = false;
+  }
+}
+
+function continueFromResult() {
+  fresh();
+  if (done) {
+    expr = result;
+    result = null;
+    done = false;
+  }
+}
+
+function inputDigit(d) {
+  startNew();
+  if (/[)%π]$/.test(expr)) expr += '×';
+  const m = expr.match(NUM);
+  if (m && m[0] === '0') {
+    if (d !== '0') expr = expr.slice(0, -1) + d;
+  } else {
+    expr += d;
+  }
+}
+
+function inputDot() {
+  startNew();
+  if (/[)%π]$/.test(expr)) expr += '×';
+  const m = expr.match(NUM);
+  if (!m) expr += '0.';
+  else if (!m[0].includes('.')) expr += '.';
+}
+
+function inputOp(o) {
+  continueFromResult();
+  if (expr === '') {
+    expr = o === '−' ? '−' : '0' + o;
+    return;
+  }
+  const last = expr.slice(-1);
+  if (last === '(') {
+    if (o === '−') expr += o;
+    return;
+  }
+  if (OPS.includes(last)) {
+    if (o === '−' && '×÷^'.includes(last)) {
+      expr += o;
+      return;
+    }
+    const base = expr.replace(/[+−×÷^]+$/, '');
+    if (base === '') {
+      expr = o === '−' ? '−' : '';
+      return;
+    }
+    if (base.endsWith('(')) {
+      expr = base + (o === '−' ? '−' : '');
+      return;
+    }
+    expr = base + o;
+    return;
+  }
+  expr += o;
+}
+
+function inputPercent() {
+  continueFromResult();
+  if (VAL.test(expr)) expr += '%';
+}
+
+function inputSign() {
+  fresh();
+  if (done) {
+    const n = num(result);
+    if (n === 0) return;
+    expr = raw(-n);
+    result = null;
+    done = false;
+    return;
+  }
+  const w = expr.match(/\(−(\d+\.?\d*|\.\d+)\)$/);
+  if (w) {
+    expr = expr.slice(0, -w[0].length) + w[1];
+    return;
+  }
+  const m = expr.match(NUM);
+  if (!m) return;
+  const st = expr.length - m[0].length;
+  const prev = expr[st - 1];
+  const before = expr[st - 2];
+  if (prev === '−' && (st - 1 === 0 || '(×÷^'.includes(before))) {
+    expr = expr.slice(0, st - 1) + m[0];
+    return;
+  }
+  if (prev === undefined || '(×÷^'.includes(prev)) {
+    expr = expr.slice(0, st) + '−' + m[0];
+    return;
+  }
+  expr = expr.slice(0, st) + '(−' + m[0] + ')';
+}
+
+function inputBack() {
+  continueFromResult();
+  expr = expr.replace(/(sin\(|cos\(|tan\(|log\(|ln\(|√\(|[\s\S])$/, '');
+}
+
+function inputFn(name) {
+  startNew();
+  if (VAL.test(expr)) expr += '×';
+  expr += name + '(';
+}
+
+function inputPi() {
+  startNew();
+  if (VAL.test(expr)) expr += '×';
+  expr += 'π';
+}
+
+function inputParen(open) {
+  if (open) {
+    startNew();
+    if (VAL.test(expr)) expr += '×';
+    expr += '(';
+    return;
+  }
+  fresh();
+  if (done) return;
+  const pending = (expr.match(/\(/g) || []).length - (expr.match(/\)/g) || []).length;
+  if (pending > 0 && VAL.test(expr)) expr += ')';
+}
+
+function inputPow(v) {
+  continueFromResult();
+  if (VAL.test(expr)) expr += v === '2' ? '^2' : '^';
+}
+
+function equals() {
+  fresh();
+  if (done || expr === '') return;
+  try {
+    const n = calc(expr);
+    result = raw(n);
+    if (!PLAIN.test(expr)) {
+      history.unshift({ e: expr, r: result });
+      history = history.slice(0, 30);
+      saveHistory();
+    }
+    done = true;
+  } catch (err) {
+    error = err.message;
+  }
+}
+
+function clearAll() {
+  expr = '';
+  result = null;
+  done = false;
+  error = null;
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem('calc.hist', JSON.stringify(history));
+  } catch {}
+}
+
+function loadHistory() {
+  try {
+    const h = JSON.parse(localStorage.getItem('calc.hist'));
+    if (Array.isArray(h)) {
+      history = h.filter(x => x && typeof x.e === 'string' && typeof x.r === 'string').slice(0, 30);
+    }
+  } catch {}
+}
+
+function renderHistory() {
+  listEl.replaceChildren();
+  if (!history.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Os cálculos feitos aparecem aqui.';
+    listEl.appendChild(li);
+    return;
+  }
+  history.forEach((h, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.i = i;
+    b.setAttribute('aria-label', 'Reutilizar resultado ' + fmt(num(h.r)));
+    const small = document.createElement('small');
+    small.textContent = pretty(h.e) + ' =';
+    const strong = document.createElement('strong');
+    strong.textContent = fmt(num(h.r));
+    b.append(small, strong);
+    li.appendChild(b);
+    listEl.appendChild(li);
+  });
+}
+
+function render() {
+  exprEl.textContent = done ? pretty(expr) + ' =' : pretty(expr) || '\u00a0';
+  exprEl.scrollLeft = exprEl.scrollWidth;
+  mainEl.classList.toggle('err', Boolean(error));
+  let text;
+  if (error) {
+    text = error;
+    mainEl.style.fontSize = '';
+  } else {
+    if (done) {
+      text = fmt(num(result));
+    } else if (expr === '') {
+      text = '0';
+    } else if (PLAIN.test(expr)) {
+      text = pretty(expr);
+    } else {
+      let v = null;
+      try {
+        v = calc(expr);
+      } catch {}
+      const m = expr.match(NUM);
+      text = v !== null ? fmt(v) : m ? pretty(m[0]) : '0';
+    }
+    const n = text.length;
+    mainEl.style.fontSize = (n <= 9 ? 3 : n <= 13 ? 2.2 : n <= 18 ? 1.6 : 1.2) + 'rem';
+  }
+  mainEl.textContent = text;
+  const mb = sciEl.querySelector('[data-a="mode"]');
+  if (mb) mb.textContent = angle === 'deg' ? 'DEG' : 'RAD';
+  renderHistory();
+}
+
+function act(a, v) {
+  switch (a) {
+    case 'digit': inputDigit(v); break;
+    case 'dot': inputDot(); break;
+    case 'op': inputOp(v); break;
+    case 'eq': equals(); break;
+    case 'clear': clearAll(); break;
+    case 'back': inputBack(); break;
+    case 'pct': inputPercent(); break;
+    case 'sign': inputSign(); break;
+    case 'fn': inputFn(v); break;
+    case 'pow': inputPow(v); break;
+    case 'pi': inputPi(); break;
+    case 'lp': inputParen(true); break;
+    case 'rp': inputParen(false); break;
+    case 'mode': angle = angle === 'deg' ? 'rad' : 'deg'; break;
+  }
+  render();
+}
+
+function flash(a, v) {
+  const sel = '[data-a="' + a + '"]' + (v !== null ? '[data-v="' + CSS.escape(v) + '"]' : '');
+  const b = document.querySelector(sel);
+  if (!b) return;
+  b.classList.add('pressed');
+  setTimeout(() => b.classList.remove('pressed'), 120);
+}
+
+function onKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  let a = null;
+  let v = null;
+  if (/^\d$/.test(k)) { a = 'digit'; v = k; }
+  else if (k === '.' || k === ',') a = 'dot';
+  else if (k === '+') { a = 'op'; v = '+'; }
+  else if (k === '-') { a = 'op'; v = '−'; }
+  else if (k === '*' || k === 'x' || k === 'X') { a = 'op'; v = '×'; }
+  else if (k === '/') { a = 'op'; v = '÷'; }
+  else if (k === '^') { a = 'pow'; v = 'y'; }
+  else if (k === '%') a = 'pct';
+  else if (k === '(') a = 'lp';
+  else if (k === ')') a = 'rp';
+  else if (k === 'Enter' || k === '=') a = 'eq';
+  else if (k === 'Backspace') a = 'back';
+  else if (k === 'Escape' || k === 'Delete') a = 'clear';
+  else return;
+  e.preventDefault();
+  act(a, v);
+  flash(a, v);
+}
+
+function applyTheme(t) {
+  root.dataset.theme = t;
+  themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+}
+
+buildKeys(keysEl, BASIC);
+buildKeys(sciEl, SCI);
+loadHistory();
+
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem('calc.theme');
+} catch {}
+applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+if (matchMedia('(max-width: 47.99rem)').matches) histEl.open = false;
+
+document.querySelector('.calc').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]');
+  if (b) act(b.dataset.a, b.dataset.v === undefined ? null : b.dataset.v);
+});
+
+listEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  const h = history[Number(b.dataset.i)];
+  if (!h) return;
+  expr = h.r;
+  result = null;
+  done = false;
+  error = null;
+  render();
+});
+
+clearBtn.addEventListener('click', () => {
+  history = [];
+  saveHistory();
+  render();
+});
+
+sciBtn.addEventListener('click', () => {
+  sciEl.hidden = !sciEl.hidden;
+  sciBtn.setAttribute('aria-pressed', String(!sciEl.hidden));
+});
+
+themeBtn.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try {
+    localStorage.setItem('calc.theme', next);
+  } catch {}
+});
+
+document.addEventListener('keydown', onKey);
+
+render();
+})();
+</script>
+</body>
+</html>

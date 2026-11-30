@@ -1,0 +1,30 @@
+<%- include('../partials/topo') %>
+<% const ctx = { t, fmt }; %>
+<div class="cabecalho-pagina">
+<h1><%= titulo %></h1>
+<span class="selo desenvolvimento"><%= t('modulos.emDesenvolvimento') %></span>
+</div>
+<p><%= t(introKey) %></p>
+<section class="cartao" aria-labelledby="t-previstos">
+<h2 id="t-previstos"><%= t('modulos.previstos') %></h2>
+<ul class="lista-previstos">
+<% previstos.forEach(k => { %><li><%= t(k) %></li><% }) %>
+</ul>
+</section>
+<h2 class="subtitulo"><%= t('modulos.existentes') %></h2>
+<% if (linhas.length === 0) { %>
+<div class="vazio"><p><%= t(vazioKey) %></p></div>
+<% } else { %>
+<table>
+<caption class="visually-hidden"><%= titulo %></caption>
+<thead><tr><% colunas.forEach(col => { %><th<%- col.num ? ' class="num"' : '' %> scope="col"><%= t(col.rotuloKey) %></th><% }) %></tr></thead>
+<tbody>
+<% linhas.forEach(row => { %>
+<tr>
+<% colunas.forEach(col => { %><td<%- col.num ? ' class="num"' : '' %> data-rotulo="<%= t(col.rotuloKey) %>"><% if (col.selo) { %><span class="selo <%= col.selo(row) %>"><%= col.valor(row, ctx) %></span><% } else { %><%= col.valor(row, ctx) %><% } %></td><% }) %>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% } %>
+<%- include('../partials/rodape') %>
